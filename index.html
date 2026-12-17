@@ -1,313 +1,516 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Thời Khóa Biểu - Áp dụng từ 21/12/2026</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thời Khóa Biểu FPT - Áp dụng từ ngày 21/12/2026</title>
   <style>
     :root {
-      --primary: #1a56db;
-      --primary-dark: #1e429f;
-      --bg: #f3f4f6;
-      --card: #ffffff;
-      --text: #111827;
-      --muted: #6b7280;
-      --border: #e5e7eb;
-      --morning-bg: #eff6ff;
-      --afternoon-bg: #fefce8;
+      --fpt-orange: #F37021;
+      --fpt-orange-dark: #D9530A;
+      --fpt-orange-soft: #FFF1E6;
+      --fpt-blue: #005AAB;
+      --fpt-green: #00A651;
+      --text-dark: #1E293B;
+      --border-color: #CBD5E1;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-      padding: 16px;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      background-color: var(--fpt-orange);
+      color: var(--text-dark);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-bottom: 24px;
     }
-    .container {
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-    header {
-      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-      color: white;
-      padding: 20px 24px;
-      border-radius: 12px;
-      margin-bottom: 16px;
-      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-    }
-    header h1 {
-      font-size: 1.4rem;
-      margin-bottom: 4px;
-    }
-    header p {
-      font-size: 0.95rem;
-      opacity: 0.9;
-    }
-    .controls {
-      background: var(--card);
-      padding: 16px;
-      border-radius: 12px;
-      margin-bottom: 16px;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+
+    /* Thanh công cụ trên cùng */
+    .toolbar {
+      width: 100%;
+      background: #ffffff;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+      padding: 10px 18px;
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
       gap: 12px;
-      align-items: center;
-      justify-content: space-between;
+      margin-bottom: 20px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
     }
-    .control-group {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
+
+    .toolbar-title {
+      font-weight: 700;
+      font-size: 14px;
+      color: #334155;
+      margin-right: 6px;
     }
-    label {
+
+    .toolbar select {
+      padding: 6px 12px;
+      border: 1.5px solid #F37021;
+      border-radius: 6px;
+      font-size: 13px;
       font-weight: 600;
-      font-size: 0.95rem;
-    }
-    select {
-      padding: 8px 14px;
-      font-size: 1rem;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: white;
-      color: var(--text);
-      font-weight: 600;
+      color: #1E293B;
+      background: #FFFBF7;
       cursor: pointer;
       outline: none;
     }
-    select:focus {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(26, 86, 219, 0.15);
+
+    .toolbar select:focus {
+      box-shadow: 0 0 0 3px rgba(243, 112, 33, 0.25);
     }
-    .class-pills {
-      display: flex;
-      flex-wrap: wrap;
+
+    .checkbox-wrap {
+      display: inline-flex;
+      align-items: center;
       gap: 6px;
-      margin-top: 8px;
-      width: 100%;
-    }
-    .pill {
-      padding: 5px 11px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: white;
-      font-size: 0.85rem;
-      font-weight: 500;
+      font-size: 13px;
+      font-weight: 600;
+      color: #334155;
       cursor: pointer;
-      transition: all 0.15s;
+      user-select: none;
     }
-    .pill:hover {
-      background: #e0e7ff;
-      border-color: var(--primary);
+
+    .checkbox-wrap input {
+      width: 15px;
+      height: 15px;
+      accent-color: var(--fpt-orange);
+      cursor: pointer;
     }
-    .pill.active {
-      background: var(--primary);
-      color: white;
-      border-color: var(--primary);
-    }
-    .table-wrapper {
-      background: var(--card);
-      border-radius: 12px;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
-      overflow-x: auto;
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 780px;
-    }
-    th, td {
-      border: 1px solid var(--border);
-      padding: 10px 8px;
-      text-align: center;
-      vertical-align: middle;
-      font-size: 0.88rem;
-    }
-    th {
-      background-color: #1e293b;
-      color: white;
-      font-weight: 600;
-      padding: 12px 8px;
-    }
-    .col-buoi {
-      width: 60px;
+
+    .btn-print {
+      background: var(--fpt-orange);
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      padding: 7px 14px;
+      font-size: 13px;
       font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease;
     }
-    .col-tiet {
-      width: 55px;
-      font-weight: 600;
-      color: var(--muted);
+
+    .btn-print:hover {
+      background: var(--fpt-orange-dark);
     }
-    tr.morning td.col-buoi {
-      background-color: var(--morning-bg);
-      color: #1d4ed8;
+
+    /* Khung thẻ TKB kiểu Canva FPT */
+    .canvas-wrapper {
+      width: 96%;
+      max-width: 1120px;
+      background: var(--fpt-orange);
+      padding: 12px;
+      border-radius: 16px;
     }
-    tr.afternoon td.col-buoi {
-      background-color: var(--afternoon-bg);
-      color: #a16207;
+
+    .card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 20px 24px 16px 24px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.16);
+      position: relative;
+      overflow: hidden;
     }
-    .subject {
-      font-weight: 600;
-      color: var(--text);
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      gap: 12px;
+    }
+
+    .logo-box img {
+      height: 46px;
+      width: auto;
       display: block;
     }
-    .teacher {
-      font-size: 0.78rem;
-      color: var(--muted);
-      display: block;
+
+    .title-box {
+      text-align: center;
+      flex: 1;
+    }
+
+    .title-box h1 {
+      font-size: 26px;
+      font-weight: 900;
+      color: #111827;
+      letter-spacing: 0.5px;
+      line-height: 1.15;
+    }
+
+    .title-box .subtitle {
+      font-size: 13px;
+      font-weight: 600;
+      font-style: italic;
+      color: #475569;
       margin-top: 2px;
     }
-    .empty {
-      color: #d1d5db;
+
+    .entity-badge {
+      text-align: right;
+      min-width: 140px;
     }
-    .divider-row td {
-      background-color: #e2e8f0;
-      height: 6px;
-      padding: 0;
+
+    .entity-badge .label {
+      font-size: 24px;
+      font-weight: 900;
+      color: #111827;
+      text-transform: uppercase;
+      line-height: 1.15;
     }
-    .class-title {
-      font-size: 1.15rem;
+
+    .entity-badge.teacher-mode .label {
+      font-size: 16px;
+      color: var(--fpt-blue);
+    }
+
+    /* Bảng thời khóa biểu */
+    table.tkb-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 5px;
+      table-layout: fixed;
+    }
+
+    .tkb-table th {
+      background: var(--fpt-orange);
+      color: #ffffff;
+      border-radius: 7px;
+      padding: 8px 6px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 13.5px;
+      line-height: 1.25;
+      box-shadow: 0 2px 4px rgba(243, 112, 33, 0.25);
+    }
+
+    .tkb-table th span.en {
+      display: block;
+      font-size: 11px;
+      font-weight: 500;
+      opacity: 0.92;
+      margin-top: 1px;
+    }
+
+    .tkb-table th.time-col {
+      width: 115px;
+      background: #E85D04;
+    }
+
+    .tkb-table td {
+      border: 1.5px solid #94A3B8;
+      border-radius: 7px;
+      background: #ffffff;
+      padding: 6px 5px;
+      text-align: center;
+      vertical-align: middle;
+      height: 48px;
+      font-size: 12px;
+      line-height: 1.28;
+    }
+
+    .tkb-table td.time-cell {
+      background: var(--fpt-orange);
+      border-color: var(--fpt-orange);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 12px;
+    }
+
+    .tkb-table td.time-cell.afternoon {
+      background: #EA580C;
+      border-color: #EA580C;
+    }
+
+    .tkb-table td.homeroom-row {
+      background: #FFF7ED;
+      border: 1.5px solid #FDBA74;
+      color: #9A3412;
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: 0.3px;
+      height: 36px;
+    }
+
+    .subject-name {
       font-weight: 700;
-      color: var(--primary);
-      padding: 12px 16px;
-      border-bottom: 1px solid var(--border);
+      color: #0F172A;
+      word-break: break-word;
+    }
+
+    .sub-info {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #475569;
+      margin-top: 2px;
+    }
+
+    .sub-info.class-tag {
+      color: var(--fpt-blue);
+      font-weight: 700;
+    }
+
+    .empty-cell {
+      color: #CBD5E1;
+      font-size: 11px;
+    }
+
+    /* Trang trí góc dưới */
+    .card-footer-deco {
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: flex-end;
+      margin-top: 6px;
+      padding: 0 4px;
+      height: 34px;
     }
+
+    .footer-note {
+      font-size: 11px;
+      color: #64748B;
+      font-style: italic;
+      align-self: center;
+    }
+
+    /* Chế độ in A4 ngang */
+    @page {
+      size: A4 landscape;
+      margin: 8mm;
+    }
+
     @media print {
-      body { background: white; padding: 0; }
-      .controls { display: none; }
-      header { background: #1e293b; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      body {
+        background: var(--fpt-orange) !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        padding: 0;
+      }
+      .toolbar {
+        display: none !important;
+      }
+      .canvas-wrapper {
+        width: 100%;
+        max-width: none;
+        padding: 10px;
+        border-radius: 0;
+      }
+      .card {
+        box-shadow: none;
+        padding: 16px 18px 12px 18px;
+      }
+      .tkb-table td {
+        height: 44px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .card {
+        padding: 12px;
+        overflow-x: auto;
+      }
+      .card-header {
+        flex-wrap: wrap;
+        justify-content: center;
+        text-align: center;
+      }
+      .entity-badge {
+        text-align: center;
+        min-width: auto;
+      }
+      .title-box h1 {
+        font-size: 20px;
+      }
+      .tkb-table {
+        min-width: 680px;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <h1>THỜI KHÓA BIỂU LỚP HỌC</h1>
-      <p>Áp dụng từ ngày 21/12/2026 &bull; Đầy đủ 22 lớp (Tiểu học, THCS &amp; THPT)</p>
-    </header>
+  <div class="toolbar">
+    <span class="toolbar-title">Mẫu TKB Canva FPT</span>
+    <select id="viewMode">
+      <option value="class">Xem theo Lớp</option>
+      <option value="teacher">Xem theo Giáo viên</option>
+    </select>
+    <select id="entitySelect"></select>
+    <label class="checkbox-wrap" id="toggleTeacherWrap">
+      <input type="checkbox" id="showTeacher" checked />
+      <span>Hiện tên GV</span>
+    </label>
+    <button class="btn-print" onclick="window.print()">In / Lưu PDF (A4 Ngang)</button>
+  </div>
 
-    <div class="controls">
-      <div class="control-group">
-        <label for="classSelect">Chọn lớp:</label>
-        <select id="classSelect"></select>
+  <div class="canvas-wrapper">
+    <div class="card">
+      <div class="card-header">
+        <div class="logo-box">
+          <img src="data:image/png;base64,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" alt="FPT Logo" />
+        </div>
+        <div class="title-box">
+          <h1>THỜI KHÓA BIỂU</h1>
+          <div class="subtitle">(Áp dụng từ ngày 21/12/2026)</div>
+        </div>
+        <div class="entity-badge" id="entityBadge">
+          <div class="label" id="entityTitle">LỚP 1A1</div>
+        </div>
       </div>
-      <div class="class-pills" id="classPills"></div>
-    </div>
 
-    <div class="table-wrapper">
-      <div class="class-title">
-        <span id="currentClassLabel">Lớp: 1A1</span>
-      </div>
-      <table>
+      <table class="tkb-table">
         <thead>
           <tr>
-            <th class="col-buoi">Buổi</th>
-            <th class="col-tiet">Tiết</th>
-            <th>Thứ 2</th>
-            <th>Thứ 3</th>
-            <th>Thứ 4</th>
-            <th>Thứ 5</th>
-            <th>Thứ 6</th>
-            <th>Thứ 7</th>
+            <th class="time-col">Thời gian<span class="en">Time</span></th>
+            <th>Thứ Hai<span class="en">Monday</span></th>
+            <th>Thứ Ba<span class="en">Tuesday</span></th>
+            <th>Thứ Tư<span class="en">Wednesday</span></th>
+            <th>Thứ Năm<span class="en">Thursday</span></th>
+            <th>Thứ Sáu<span class="en">Friday</span></th>
           </tr>
         </thead>
-        <tbody id="timetableBody"></tbody>
+        <tbody id="tkbBody"></tbody>
       </table>
+
+      <div class="card-footer-deco">
+        <!-- SVG trang trí góc trái: sách & quả táo -->
+        <svg width="48" height="32" viewBox="0 0 64 42" xmlns="http://www.w3.org/2000/svg">
+          <rect x="4" y="28" width="44" height="9" rx="3" fill="#2563EB"/>
+          <rect x="8" y="19" width="40" height="9" rx="3" fill="#F59E0B"/>
+          <rect x="12" y="10" width="34" height="9" rx="3" fill="#10B981"/>
+          <circle cx="50" cy="22" r="8" fill="#EF4444"/>
+          <path d="M50 14 Q52 9 56 10" stroke="#16A34A" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        </svg>
+
+        <div class="footer-note">Hệ thống Thời khóa biểu FPT Schools — Xuất tự động từ dữ liệu gốc</div>
+
+        <!-- SVG trang trí góc phải: kính lúp & bút màu -->
+        <svg width="68" height="32" viewBox="0 0 90 42" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="20" cy="18" r="10" fill="#E0F2FE" stroke="#0284C7" stroke-width="3"/>
+          <line x1="27" y1="25" x2="36" y2="34" stroke="#F37021" stroke-width="4" stroke-linecap="round"/>
+          <rect x="46" y="12" width="7" height="24" rx="2" fill="#EF4444"/>
+          <rect x="56" y="8" width="7" height="28" rx="2" fill="#F59E0B"/>
+          <rect x="66" y="14" width="7" height="22" rx="2" fill="#10B981"/>
+          <rect x="76" y="10" width="7" height="26" rx="2" fill="#3B82F6"/>
+        </svg>
+      </div>
     </div>
   </div>
 
   <script>
-    const tkbData = {"1A1": {"2": {"S": {"1": "Hoạt động trải nghiệm-Nguyễn T. Ánh Hồng", "2": "Mĩ thuật-Đinh Thị Thảo", "3": "Tự nhiên và xã hội-Đỗ Thuỵ Hà My", "4": "Toán-Nguyễn T. Ánh Hồng", "5": ""}, "C": {"1": "Tiếng Việt-Nguyễn T. Ánh Hồng", "2": "Tiếng Việt-Nguyễn T. Ánh Hồng", "3": "Oxford English (NN)-Gianluigi Mazzilli", "4": "Oxford English (NN)-Gianluigi Mazzilli", "5": ""}}, "3": {"S": {"1": "Tự nhiên và xã hội-Đỗ Thuỵ Hà My", "2": "Văn hoá đọc-Nguyễn T. Ánh Hồng", "3": "Tiếng Việt-Nguyễn T. Ánh Hồng", "4": "Tiếng Việt-Nguyễn T. Ánh Hồng", "5": ""}, "C": {"1": "Giáo dục thể chất-Đặng Xuân Khang", "2": "Giáo dục thể chất-Đặng Xuân Khang", "3": "Toán-Nguyễn T. Ánh Hồng", "4": "Đạo đức-Nguyễn T. Ánh Hồng", "5": ""}}, "4": {"S": {"1": "Âm nhạc-Lê Thị Yến Vi", "2": "Toán-Nguyễn T. Ánh Hồng", "3": "Oxford E-GVNN(QN)", "4": "Oxford E-GVNN(QN)", "5": ""}, "C": {"1": "Supplementary English-Nguyễn Thị Kim Thi", "2": "Supplementary English-Nguyễn Thị Kim Thi", "3": "Tiếng Việt-Nguyễn T. Ánh Hồng", "4": "Tiếng Việt-Nguyễn T. Ánh Hồng", "5": ""}}, "5": {"S": {"1": "Tiếng Việt-Nguyễn T. Ánh Hồng", "2": "Tiếng Việt-Nguyễn T. Ánh Hồng", "3": "STEM-Ngô Thị Huyền Ngân", "4": "STEM-Ngô Thị Huyền Ngân", "5": ""}, "C": {"1": "Tiếng Việt-Nguyễn T. Ánh Hồng", "2": "Tiếng Việt-Nguyễn T. Ánh Hồng", "3": "Tiếng Anh-Nguyễn Thị Kim Thi", "4": "Tiếng Anh-Nguyễn Thị Kim Thi", "5": ""}}, "6": {"S": {"1": "Tiếng Việt-Nguyễn T. Ánh Hồng", "2": "Tiếng Việt-Nguyễn T. Ánh Hồng", "3": "Oxford English (NN)-Gianluigi Mazzilli", "4": "Oxford English (NN)-Gianluigi Mazzilli", "5": ""}, "C": {"1": "Supplementary English-Nguyễn Thị Kim Thi", "2": "Supplementary English-Nguyễn Thị Kim Thi", "3": "Hoạt động trải nghiệm-Nguyễn T. Ánh Hồng", "4": "Hoạt động trải nghiệm-Nguyễn T. Ánh Hồng", "5": ""}}, "7": {"S": {"1": "", "2": "", "3": "", "4": "", "5": ""}, "C": {"1": "", "2": "", "3": "", "4": "", "5": ""}}}, "1A2": {"2": {"S": {"1": "Hoạt động trải nghiệm-Lê Hải Yến", "2": "Oxford English (NN)-Gianluigi Mazzilli", "3": "Oxford English (NN)-Gianluigi Mazzilli", "4": "Tiếng Việt-Lê Hải Yến", "5": ""}, "C": {"1": "Toán-Lê Hải Yến", "2": "Mĩ thuật-Đinh Thị Thảo", "3": "Tiếng Anh-Nguyễn Thị Kim Thi", "4": "Tiếng Anh-Nguyễn Thị Kim Thi", "5": ""}}, "3": {"S": {"1": "Tiếng Việt-Lê Hải Yến", "2": "Âm nhạc-Lê Thị Yến Vi", "3": "Giáo dục thể chất-Đặng Xuân Khang", "4": "Giáo dục thể chất-Đặng Xuân Khang", "5": ""}, "C": {"1": "Tiếng Việt-Lê Hải Yến", "2": "Tiếng Việt-Lê Hải Yến", "3": "Supplementary English-Nguyễn Thị Kim Thi", "4": "Supplementary English-Nguyễn Thị Kim Thi", "5": ""}}, "4": {"S": {"1": "STEM-Ngô Thị Huyền Ngân", "2": "STEM-Ngô Thị Huyền Ngân", "3": "Toán-Lê Hải Yến", "4": "Tự nhiên và xã hội-Đỗ Thuỵ Hà My", "5": ""}, "C": {"1": "Oxford E-GVNN(QN)", "2": "Oxford E-GVNN(QN)", "3": "Tiếng Việt-Lê Hải Yến", "4": "Tiếng Việt-Lê Hải Yến", "5": ""}}, "5": {"S": {"1": "Tiếng Việt-Lê Hải Yến", "2": "Tiếng Việt-Lê Hải Yến", "3": "Văn hoá đọc-Lê Hải Yến", "4": "Tự nhiên và xã hội-Đỗ Thuỵ Hà My", "5": ""}, "C": {"1": "Tiếng Việt-Lê Hải Yến", "2": "Tiếng Việt-Lê Hải Yến", "3": "Oxford English (NN)-Gianluigi Mazzilli", "4": "Oxford English (NN)-Gianluigi Mazzilli", "5": ""}}, "6": {"S": {"1": "Supplementary English-Nguyễn Thị Kim Thi", "2": "Supplementary English-Nguyễn Thị Kim Thi", "3": "Toán-Lê Hải Yến", "4": "Đạo đức-Lê Hải Yến", "5": ""}, "C": {"1": "Tiếng Việt-Lê Hải Yến", "2": "Tiếng Việt-Lê Hải Yến", "3": "Hoạt động trải nghiệm-Lê Hải Yến", "4": "Hoạt động trải nghiệm-Lê Hải Yến", "5": ""}}, "7": {"S": {"1": "", "2": "", "3": "", "4": "", "5": ""}, "C": {"1": "", "2": "", "3": "", "4": "", "5": ""}}}, "1A3": {"2": {"S": {"1": "Hoạt động trải nghiệm-Văn Thị Bích Trâm", "2": "Văn hoá đọc-Văn Thị Bích Trâm", "3": "Supplementary English-Nguyễn Trà Mi", "4": "Supplementary English-Nguyễn Trà Mi", "5": ""}, "C": {"1": "Tiếng Việt-Văn Thị Bích Trâm", "2": "Tiếng Việt-Văn Thị Bích Trâm", "3": "Mĩ thuật-Đinh Thị Thảo", "4": "Tự nhiên và xã hội-Đỗ Thuỵ Hà My", "5": ""}}, "3": {"S": {"1": "Tiếng Việt-Văn Thị Bích Trâm", "2": "Tiếng Việt-Văn Thị Bích Trâm", "3": "Toán-Văn Thị Bích Trâm", "4": "Âm nhạc-Lê Thị Yến Vi", "5": ""}, "C": {"1": "Oxford English (NN)-Gianluigi Mazzilli", "2": "Oxford English (NN)-Gianluigi Mazzilli", "3": "Tiếng Việt-Văn Thị Bích Trâm", "4": "Tiếng Việt-Văn Thị Bích Trâm", "5": ""}}, "4": {"S": {"1": "Oxford E-GVNN(QN)", "2": "Oxford E-GVNN(QN)", "3": "Tiếng Việt-Văn Thị Bích Trâm", "4": "Tiếng Việt-Văn Thị Bích Trâm", "5": ""}, "C": {"1": "Tiếng Anh-Nguyễn Trà Mi", "2": "Tiếng Anh-Nguyễn Trà Mi", "3": "Đạo đức-Văn Thị Bích Trâm", "4": "Tiếng Việt-Văn Thị Bích Trâm", "5": ""}}, "5": {"S": {"1": "Oxford English (NN)-Gianluigi Mazzilli", "2": "Oxford English (NN)-Gianluigi Mazzilli", "3": "Tiếng Việt-Văn Thị Bích Trâm", "4": "Tiếng Việt-Văn Thị Bích Trâm", "5": ""}, "C": {"1": "STEM-Ngô Thị Huyền Ngân", "2": "STEM-Ngô Thị Huyền Ngân", "3": "Giáo dục thể chất-Hà Nam Ninh", "4": "Giáo dục thể chất-Hà Nam Ninh", "5": ""}}, "6": {"S": {"1": "Supplementary English-Nguyễn Trà Mi", "2": "Supplementary English-Nguyễn Trà Mi", "3": "Tự nhiên và xã hội-Đỗ Thuỵ Hà My", "4": "Tiếng Việt-Văn Thị Bích Trâm", "5": ""}, "C": {"1": "Toán-Văn Thị Bích Trâm", "2": "Toán-Văn Thị Bích Trâm", "3": "Hoạt động trải nghiệm-Văn Thị Bích Trâm", "4": "Hoạt động trải nghiệm-Văn Thị Bích Trâm", "5": ""}}, "7": {"S": {"1": "", "2": "", "3": "", "4": "", "5": ""}, "C": {"1": "", "2": "", "3": "", "4": "", "5": ""}}}, "2A1": {"2": {"S": {"1": "Hoạt động trải nghiệm-Hoàng S. Hương Lý", "2": "Tiếng Anh-Nguyễn T. Mỹ Duyên", "3": "Tiếng Anh-Nguyễn T. Mỹ Duyên", "4": "Tự nhiên và xã hội-Đỗ Thuỵ Hà My", "5": ""}, "C": {"1": "Tiếng Việt-Hoàng S. Hương Lý", "2": "Tiếng Việt-Hoàng S. Hương Lý", "3": "Supplementary English-Nguyễn T. Mỹ Duyên", "4": "Supplementary English-Nguyễn T. Mỹ Duyên", "5": ""}}, "3": {"S": {"1": "Giáo dục thể chất-Đặng Xuân Khang", "2": "Giáo dục thể chất-Đặng Xuân Khang", "3": "Tiếng Việt-Hoàng S. Hương Lý", "4": "Tiếng Việt-Hoàng S. Hương Lý", "5": ""}, "C": {"1": "Toán-Hoàng S. Hương Lý", "2": "Đạo đức-Đỗ Thuỵ Hà My", "3": "Tiếng Việt-Hoàng S. Hương Lý", "4": "Tiếng Việt-Hoàng S. Hương Lý", "5": ""}}, "4": {"S": {"1": "Oxford English (NN)-Gianluigi Mazzilli", "2": "Oxford English (NN)-Gianluigi Mazzilli", "3": "Mĩ thuật-Đinh Thị Thảo", "4": "Âm nhạc-Lê Thị Yến Vi", "5": ""}, "C": {"1": "STEM-Huỳnh Thị Tiểu Linh", "2": "STEM-Huỳnh Thị Tiểu Linh", "3": "Toán-Hoàng S. Hương Lý", "4": "Toán-Hoàng S. Hương Lý", "5": ""}}, "5": {"S": {"1": "Toán-Hoàng S. Hương Lý", "2": "Toán-Hoàng S. Hương Lý", "3": "Oxford English (VN)-Nguyễn T. Mỹ Duyên", "4": "Oxford English (VN)-Nguyễn T. Mỹ Duyên", "5": ""}, "C": {"1": "Tiếng Việt-Hoàng S. Hương Lý", "2": "Tiếng Việt-Hoàng S. Hương Lý", "3": "Robotics-Ngô Thị Huyền Ngân", "4": "Robotics-Ngô Thị Huyền Ngân", "5": ""}}, "6": {"S": {"1": "Oxford English (NN)-Gianluigi Mazzilli", "2": "Oxford English (NN)-Gianluigi Mazzilli", "3": "Tiếng Việt-Hoàng S. Hương Lý", "4": "Tiếng Việt-Hoàng S. Hương Lý", "5": ""}, "C": {"1": "Văn hoá đọc-Hoàng S. Hương Lý", "2": "Tự nhiên và xã hội-Đỗ Thuỵ Hà My", "3": "Hoạt động trải nghiệm-Hoàng S. Hương Lý", "4": "Hoạt động trải nghiệm-Hoàng S. Hương Lý", "5": ""}}, "7": {"S": {"1": "", "2": "", "3": "", "4": "", "5": ""}, "C": {"1": "", "2": "", "3": "", "4": "", "5": ""}}}, "2A2": {"2": {"S": {"1": "Hoạt động trải nghiệm-Nguyễn Huỳnh Hương G", "2": "Tự nhiên và xã hội-Đỗ Thuỵ Hà My", "3": "Tiếng Việt-Nguyễn Huỳnh Hương G", "4": "Tiếng Việt-Nguyễn Huỳnh Hương G", "5": ""}, "C": {"1": "Oxford English (VN)-Nguyễn T. Mỹ Duyên", "2": "Oxford English (VN)-Nguyễn T. Mỹ Duyên", "3": "Giáo dục thể chất-Hà Nam Ninh", "4": "Giáo dục thể chất-Hà Nam Ninh", "5": ""}}, "3": {"S": {"1": "Toán-Nguyễn Huỳnh Hương G", "2": "Toán-Nguyễn Huỳnh Hương G", "3": "Âm nhạc-Lê Thị Yến Vi", "4": "Tiếng Việt-Nguyễn Huỳnh Hương G", "5": ""}, "C": {"1": "Tiếng Việt-Nguyễn Huỳnh Hương G", "2": "Tiếng Việt-Nguyễn Huỳnh Hương G", "3": "STEM-Huỳnh Thị Tiểu Linh", "4": "STEM-Huỳnh Thị Tiểu Linh", "5": ""}}, "4": {"S": {"1": "Mĩ thuật-Đinh Thị Thảo", "2": "Toán-Nguyễn Huỳnh Hương G", "3": "Oxford English (NN)-Gianluigi Mazzilli", "4": "Oxford English (NN)-Gianluigi Mazzilli", "5": ""}, "C": {"1": "Tiếng Anh-Nguyễn T. Mỹ Duyên", "2": "Tiếng Anh-Nguyễn T. Mỹ Duyên", "3": "Tiếng Việt-Nguyễn Huỳnh Hương G", "4": "Tự nhiên và xã hội-Đỗ Thuỵ Hà My", "5": ""}}, "5": {"S": {"1": "Văn hoá đọc-Nguyễn Huỳnh Hương G", "2": "Đạo đức-Đỗ Thuỵ Hà My", "3": "Tiếng Việt-Nguyễn Huỳnh Hương G", "4": "Tiếng Việt-Nguyễn Huỳnh Hương G", "5": ""}, "C": {"1": "Oxford English (NN)-Gianluigi Mazzilli", "2": "Oxford English (NN)-Gianluigi Mazzilli", "3": "Toán-Nguyễn Huỳnh Hương G", "4": "Toán-Nguyễn Huỳnh Hương G", "5": ""}}, "6": {"S": {"1": "Robotics-Huỳnh Thị Tiểu Linh", "2": "Robotics-Huỳnh Thị Tiểu Linh", "3": "Tiếng Việt-Nguyễn Huỳnh Hương G", "4": "Tiếng Việt-Nguyễn Huỳnh Hương G", "5": ""}, "C": {"1": "Supplementary English-Nguyễn T. Mỹ Duyên", "2": "Supplementary English-Nguyễn T. Mỹ Duyên", "3": "Hoạt động trải nghiệm-Nguyễn Huỳnh Hương G", "4": "Hoạt động trải nghiệm-Nguyễn Huỳnh Hương G", "5": ""}}, "7": {"S": {"1": "", "2": "", "3": "", "4": "", "5": ""}, "C": {"1": "", "2": "", "3": "", "4": "", "5": ""}}}, "2A3": {"2": {"S": {"1": "Hoạt động trải nghiệm-Mai T. Mỹ Lệ", "2": "Tiếng Việt-Mai T. Mỹ Lệ", "3": "Tiếng Việt-Mai T. Mỹ Lệ", "4": "Toán-Mai T. Mỹ Lệ", "5": ""}, "C": {"1": "Oxford English (NN)-Gianluigi Mazzilli", "2": "Oxford English (NN)-Gianluigi Mazzilli", "3": "STEM-Huỳnh Thị Tiểu Linh", "4": "STEM-Huỳnh Thị Tiểu Linh", "5": ""}}, "3": {"S": {"1": "Âm nhạc-Lê Thị Yến Vi", "2": "Đạo đức-Đỗ Thuỵ Hà My", "3": "Robotics-Huỳnh Thị Tiểu Linh", "4": "Robotics-Huỳnh Thị Tiểu Linh", "5": ""}, "C": {"1": "Tiếng Việt-Mai T. Mỹ Lệ", "2": "Tiếng Việt-Mai T. Mỹ Lệ", "3": "Giáo dục thể chất-Đặng Xuân Khang", "4": "Giáo dục thể chất-Đặng Xuân Khang", "5": ""}}, "4": {"S": {"1": "Tự nhiên và xã hội-Đỗ Thuỵ Hà My", "2": "Mĩ thuật-Đinh Thị Thảo", "3": "Supplementary English-Nguyễn Trà Mi", "4": "Supplementary English-Nguyễn Trà Mi", "5": ""}, "C": {"1": "Oxford English (NN)-Gianluigi Mazzilli", "2": "Oxford English (NN)-Gianluigi Mazzilli", "3": "Tiếng Việt-Mai T. Mỹ Lệ", "4": "Tiếng Việt-Mai T. Mỹ Lệ", "5": ""}}, "5": {"S": {"1": "Tự nhiên và xã hội-Đỗ Thuỵ Hà My", "2": "Toán-Mai T. Mỹ Lệ", "3": "Toán-Mai T. Mỹ Lệ", "4": "Văn hoá đọc-Mai T. Mỹ Lệ", "5": ""}, "C": {"1": "Tiếng Việt-Mai T. Mỹ Lệ", "2": "Tiếng Việt-Mai T. Mỹ Lệ", "3": "Tiếng Anh-Nguyễn Trà Mi", "4": "Tiếng Anh-Nguyễn Trà Mi", "5": ""}}, "6": {"S": {"1": "Tiếng Việt-Mai T. Mỹ Lệ", "2": "Tiếng Việt-Mai T. Mỹ Lệ", "3": "Oxford English (VN)-Nguyễn Trà Mi", "4": "Oxford English (VN)-Nguyễn Trà Mi", "5": ""}, "C": {"1": "Toán-Mai T. Mỹ Lệ", "2": "Toán-Mai T. Mỹ Lệ", "3": "Hoạt động trải nghiệm-Mai T. Mỹ Lệ", "4": "Hoạt động trải nghiệm-Mai T. Mỹ Lệ", "5": ""}}, "7": {"S": {"1": "", "2": "", "3": "", "4": "", "5": ""}, "C": {"1": "", "2": "", "3": "", "4": "", "5": ""}}}, "3A1": {"2": {"S": {"1": "Hoạt động trải nghiệm-Hồ Xuân Ni", "2": "TH-CN (Công nghệ)-Ngô Thị Huyền Ngân", "3": "Tiếng Anh-Nguyễn Thị Kim Thi", "4": "Tiếng Anh-Nguyễn Thị Kim Thi", "5": ""}, "C": {"1": "Tiếng Việt-Hồ Xuân Ni", "2": "Tiếng Việt-Hồ Xuân Ni", "3": "Oxford E-GVNN(QN)", "4": "Oxford E-GVNN(QN)", "5": ""}}, "3": {"S": {"1": "Giáo dục thể chất-Hà Nam Ninh", "2": "Giáo dục thể chất-Hà Nam Ninh", "3": "Tiếng Việt-Hồ Xuân Ni", "4": "Tiếng Việt-Hồ Xuân Ni", "5": ""}, "C": {"1": "Supplementary English-Nguyễn Thị Kim Thi", "2": "Supplementary English-Nguyễn Thị Kim Thi", "3": "Toán-Hồ Xuân Ni", "4": "Toán-Hồ Xuân Ni", "5": ""}}, "4": {"S": {"1": "Tin học và Công nghệ (TH)-Nguyễn A. Thu Uyên", "2": "Âm nhạc-Lê Thị Yến Vi", "3": "Văn hoá đọc-Hồ Xuân Ni", "4": "Mĩ thuật-Đinh Thị Thảo", "5": ""}, "C": {"1": "Oxford English (NN)-Grechelle Balaba Sol", "2": "Oxford English (NN)-Grechelle Balaba Sol", "3": "Tự nhiên và xã hội-Đỗ Thuỵ Hà My", "4": "Wellbeing-Nguyễn Viết Vũ", "5": ""}}, "5": {"S": {"1": "Tiếng Anh-Nguyễn Thị Kim Thi", "2": "Tiếng Anh-Nguyễn Thị Kim Thi", "3": "Toán-Hồ Xuân Ni", "4": "Toán-Hồ Xuân Ni", "5": ""}, "C": {"1": "Tiếng Việt-Hồ Xuân Ni", "2": "Tiếng Việt-Hồ Xuân Ni", "3": "Đạo đức-Đỗ Thuỵ Hà My", "4": "Tự nhiên và xã hội-Đỗ Thuỵ Hà My", "5": ""}}, "6": {"S": {"1": "Oxford English (NN)-Grechelle Balaba Sol", "2": "Oxford English (NN)-Grechelle Balaba Sol", "3": "Toán-Hồ Xuân Ni", "4": "Toán-Hồ Xuân Ni", "5": ""}, "C": {"1": "Tiếng Việt-Hồ Xuân Ni", "2": "Tiếng Việt-Hồ Xuân Ni", "3": "Hoạt động trải nghiệm-Hồ Xuân Ni", "4": "Hoạt động trải nghiệm-Hồ Xuân Ni", "5": ""}}, "7": {"S": {"1": "", "2": "", "3": "", "4": "", "5": ""}, "C": {"1": "", "2": "", "3": "", "4": "", "5": ""}}}, "3A2": {"2": {"S": {"1": "Hoạt động trải nghiệm-Hoàng Thị Vân", "2": "Giáo dục thể chất-Hà Nam Ninh", "3": "Giáo dục thể chất-Hà Nam Ninh", "4": "Toán-Hoàng Thị Vân", "5": ""}, "C": {"1": "Oxford E-GVNN(QN)", "2": "Oxford E-GVNN(QN)", "3": "Wellbeing-Nguyễn Viết Vũ", "4": "Mĩ thuật-Đinh Thị Thảo", "5": ""}}, "3": {"S": {"1": "Tiếng Việt-Hoàng Thị Vân", "2": "Tiếng Việt-Hoàng Thị Vân", "3": "Văn hoá đọc-Hoàng Thị Vân", "4": "Tự nhiên và xã hội-Đỗ Thuỵ Hà My", "5": ""}, "C": {"1": "Toán-Hoàng Thị Vân", "2": "Toán-Hoàng Thị Vân", "3": "TH-CN (Công nghệ)-Ngô Thị Huyền Ngân", "4": "Đạo đức-Đỗ Thuỵ Hà My", "5": ""}}, "4": {"S": {"1": "Oxford English (NN)-Grechelle Balaba Sol", "2": "Oxford English (NN)-Grechelle Balaba Sol", "3": "Âm nhạc-Lê Thị Yến Vi", "4": "Tin học và Công nghệ (TH)-Nguyễn A. Thu Uyên", "5": ""}, "C": {"1": "Tiếng Anh-Huỳnh Thị Thu Hồng", "2": "Tiếng Anh-Huỳnh Thị Thu Hồng", "3": "Tiếng Việt-Hoàng Thị Vân", "4": "Tiếng Việt-Hoàng Thị Vân", "5": ""}}, "5": {"S": {"1": "Oxford English (NN)-Grechelle Balaba Sol", "2": "Oxford English (NN)-Grechelle Balaba Sol", "3": "Tiếng Việt-Hoàng Thị Vân", "4": "Tiếng Việt-Hoàng Thị Vân", "5": ""}, "C": {"1": "Supplementary English-Huỳnh Thị Thu Hồng", "2": "Supplementary English-Huỳnh Thị Thu Hồng", "3": "Toán-Hoàng Thị Vân", "4": "Toán-Hoàng Thị Vân", "5": ""}}, "6": {"S": {"1": "Tiếng Anh-Huỳnh Thị Thu Hồng", "2": "Tiếng Anh-Huỳnh Thị Thu Hồng", "3": "Tiếng Việt-Hoàng Thị Vân", "4": "Tiếng Việt-Hoàng Thị Vân", "5": ""}, "C": {"1": "Tự nhiên và xã hội-Đỗ Thuỵ Hà My", "2": "Toán-Hoàng Thị Vân", "3": "Hoạt động trải nghiệm-Hoàng Thị Vân", "4": "Hoạt động trải nghiệm-Hoàng Thị Vân", "5": ""}}, "7": {"S": {"1": "", "2": "", "3": "", "4": "", "5": ""}, "C": {"1": "", "2": "", "3": "", "4": "", "5": ""}}}, "6A1": {"2": {"S": {"1": "HĐTN-HN-Nguyễn Thị Hoàn", "2": "Lịch sử và Địa lí_Lịch sử-Lương Ngọc Duyên", "3": "Âm nhạc-Nguyễn Thị Trinh Ngu", "4": "Oxford E-GVNN(QN)", "5": ""}, "C": {"1": "Ngữ văn-Nguyễn Thị Hoàn", "2": "Ngữ văn-Nguyễn Thị Hoàn", "3": "Công nghệ-Lê Thị Thuỷ Trúc", "4": "Giáo dục công dân-Lương Duy Gia Hân", "5": ""}}, "3": {"S": {"1": "Toán-Trần T.Thanh Nhi", "2": "Toán-Trần T.Thanh Nhi", "3": "Oxford English (NN)-Gianluigi Mazzilli", "4": "Oxford English (NN)-Gianluigi Mazzilli", "5": ""}, "C": {"1": "Ngữ văn-Nguyễn Thị Hoàn", "2": "Ngữ văn-Nguyễn Thị Hoàn", "3": "Tin học-Nguyễn A. Thu Uyên", "4": "Lịch sử và Địa lí_Lịch sử-Lương Ngọc Duyên", "5": ""}}, "4": {"S": {"1": "Khoa học tự nhiên-Lê Thị Thuỷ Trúc", "2": "Khoa học tự nhiên-Lê Thị Thuỷ Trúc", "3": "Tiếng Anh-Nguyễn Thị Trâm", "4": "Tiếng Anh-Nguyễn Thị Trâm", "5": ""}, "C": {"1": "Toán-Trần T.Thanh Nhi", "2": "Toán-Trần T.Thanh Nhi", "3": "Coding-Huỳnh Thị Tiểu Linh", "4": "Coding-Huỳnh Thị Tiểu Linh", "5": ""}}, "5": {"S": {"1": "Giáo dục thể chất-Hà Nam Ninh", "2": "Giáo dục thể chất-Hà Nam Ninh", "3": "Khoa học tự nhiên-Lê Thị Thuỷ Trúc", "4": "Khoa học tự nhiên-Lê Thị Thuỷ Trúc", "5": ""}, "C": {"1": "Supplementary English-Nguyễn Thị Trâm", "2": "Oxford English (VN)-Nguyễn Thị Trâm", "3": "Toán-Trần T.Thanh Nhi", "4": "Toán-Trần T.Thanh Nhi", "5": ""}}, "6": {"S": {"1": "Tiếng Anh-Nguyễn Thị Trâm", "2": "Lịch sử và Địa lý_ Địa lí-Lương Ngọc Duyên", "3": "Âm nhạc-Nguyễn Thị Trinh Ngu", "4": "Ngữ văn-Nguyễn Thị Hoàn", "5": ""}, "C": {"1": "Oxford English (NN)-Gianluigi Mazzilli", "2": "Oxford English (NN)-Gianluigi Mazzilli", "3": "HĐTN-HN(H)-Lương Duy Gia Hân", "4": "HĐTN-HN-Nguyễn Thị Hoàn", "5": ""}}, "7": {"S": {"1": "", "2": "", "3": "", "4": "", "5": ""}, "C": {"1": "", "2": "", "3": "", "4": "", "5": ""}}}, "6A2": {"2": {"S": {"1": "HĐTN-HN-Nguyễn Anh Thoa", "2": "Âm nhạc-Nguyễn Thị Trinh Ngu", "3": "Oxford E-GVNN(QN)", "4": "Lịch sử và Địa lí_Lịch sử-Lương Ngọc Duyên", "5": ""}, "C": {"1": "Khoa học tự nhiên-Nguyễn Anh Thoa", "2": "Khoa học tự nhiên-Nguyễn Anh Thoa", "3": "Ngữ văn-Nguyễn Thị Hoàn", "4": "Ngữ văn-Nguyễn Thị Hoàn", "5": ""}}, "3": {"S": {"1": "Oxford English (NN)-Gianluigi Mazzilli", "2": "Oxford English (NN)-Gianluigi Mazzilli", "3": "Toán-Nguyễn Thị Bảo Khanh", "4": "Toán-Nguyễn Thị Bảo Khanh", "5": ""}, "C": {"1": "Tiếng Anh-Nguyễn T. Mỹ Duyên", "2": "Supplementary English-Nguyễn T. Mỹ Duyên", "3": "Lịch sử và Địa lý_ Địa lí-Dương T. Thu Nhung", "4": "Công nghệ-Lê Thị Thuỷ Trúc", "5": ""}}, "4": {"S": {"1": "Giáo dục thể chất-Hà Nam Ninh", "2": "Giáo dục thể chất-Hà Nam Ninh", "3": "Tiếng Anh-Nguyễn T. Mỹ Duyên", "4": "Tiếng Anh-Nguyễn T. Mỹ Duyên", "5": ""}, "C": {"1": "Toán-Nguyễn Thị Bảo Khanh", "2": "Toán-Nguyễn Thị Bảo Khanh", "3": "Oxford English (NN)-Gianluigi Mazzilli", "4": "Oxford English (NN)-Gianluigi Mazzilli", "5": ""}}, "5": {"S": {"1": "Ngữ văn-Nguyễn Thị Hoàn", "2": "Ngữ văn-Nguyễn Thị Hoàn", "3": "Coding-Huỳnh Thị Tiểu Linh", "4": "Coding-Huỳnh Thị Tiểu Linh", "5": ""}, "C": {"1": "Toán-Nguyễn Thị Bảo Khanh", "2": "Toán-Nguyễn Thị Bảo Khanh", "3": "Giáo dục công dân-Lương Duy Gia Hân", "4": "Tin học-Nguyễn A. Thu Uyên", "5": ""}}, "6": {"S": {"1": "Oxford English (VN)-Nguyễn T. Mỹ Duyên", "2": "Ngữ văn-Nguyễn Thị Hoàn", "3": "Lịch sử và Địa lí_Lịch sử-Lương Ngọc Duyên", "4": "Âm nhạc-Nguyễn Thị Trinh Ngu", "5": ""}, "C": {"1": "Khoa học tự nhiên-Nguyễn Anh Thoa", "2": "Khoa học tự nhiên-Nguyễn Anh Thoa", "3": "HĐTN-HN-Nguyễn Anh Thoa", "4": "HĐTN-HN-Nguyễn Anh Thoa", "5": ""}}, "7": {"S": {"1": "", "2": "", "3": "", "4": "", "5": ""}, "C": {"1": "", "2": "", "3": "", "4": "", "5": ""}}}, "7A1": {"2": {"S": {"1": "HĐTN-HN-Nguyễn A. Thu Uyên", "2": "Giáo dục thể chất-Nguyễn Văn Bình", "3": "Giáo dục thể chất-Nguyễn Văn Bình", "4": "Âm nhạc-Nguyễn Thị Trinh Ngu", "5": ""}, "C": {"1": "Tiếng Anh-Nguyễn Đ. Lộc Anh", "2": "Oxford English (VN)-Nguyễn Đ. Lộc Anh", "3": "Ngữ văn-Tưởng Tài Diệu Thư", "4": "Ngữ văn-Tưởng Tài Diệu Thư", "5": ""}}, "3": {"S": {"1": "Oxford English (NN)-Grechelle Balaba Sol", "2": "Oxford English (NN)-Grechelle Balaba Sol", "3": "Khoa học tự nhiên-Nguyễn Anh Thoa", "4": "Khoa học tự nhiên-Nguyễn Anh Thoa", "5": ""}, "C": {"1": "Lịch sử và Địa lí_Lịch sử-Lương Ngọc Duyên", "2": "Supplementary English-Nguyễn Đ. Lộc Anh", "3": "Toán-Nguyễn Đào Như Ngọc", "4": "Toán-Nguyễn Đào Như Ngọc", "5": ""}}, "4": {"S": {"1": "Giáo dục công dân-Lương Duy Gia Hân", "2": "Lịch sử và Địa lý_ Địa lí-Dương T. Thu Nhung", "3": "Tiếng Anh-Nguyễn Đ. Lộc Anh", "4": "Tiếng Anh-Nguyễn Đ. Lộc Anh", "5": ""}, "C": {"1": "Tin học-Nguyễn A. Thu Uyên", "2": "Coding-Ngô Thị Huyền Ngân", "3": "Coding-Ngô Thị Huyền Ngân", "4": "Công nghệ-Trần T.Trúc Quỳnh", "5": ""}}, "5": {"S": {"1": "Âm nhạc-Nguyễn Thị Trinh Ngu", "2": "Ngữ văn-Tưởng Tài Diệu Thư", "3": "Khoa học tự nhiên-Nguyễn Anh Thoa", "4": "Khoa học tự nhiên-Nguyễn Anh Thoa", "5": ""}, "C": {"1": "Oxford English (NN)-Grechelle Balaba Sol", "2": "Oxford English (NN)-Grechelle Balaba Sol", "3": "Toán-Nguyễn Đào Như Ngọc", "4": "Toán-Nguyễn Đào Như Ngọc", "5": ""}}, "6": {"S": {"1": "Toán-Nguyễn Đào Như Ngọc", "2": "Toán-Nguyễn Đào Như Ngọc", "3": "Oxford English (NN)-Grechelle Balaba Sol", "4": "Lịch sử và Địa lý_ Địa lí-Dương T. Thu Nhung", "5": ""}, "C": {"1": "Ngữ văn-Tưởng Tài Diệu Thư", "2": "Ngữ văn-Tưởng Tài Diệu Thư", "3": "HĐTN-HN-Nguyễn A. Thu Uyên", "4": "HĐTN-HN-Nguyễn A. Thu Uyên", "5": ""}}, "7": {"S": {"1": "", "2": "", "3": "", "4": "", "5": ""}, "C": {"1": "", "2": "", "3": "", "4": "", "5": ""}}}, "7A2": {"2": {"S": {"1": "HĐTN-HN-Nguyễn Trà Mi", "2": "Oxford English (NN)-Grechelle Balaba Sol", "3": "Lịch sử và Địa lý_ Địa lí-Lương Ngọc Duyên", "4": "Tin học-Nguyễn A. Thu Uyên", "5": ""}, "C": {"1": "Giáo dục thể chất-Nguyễn Văn Bình", "2": "Giáo dục thể chất-Nguyễn Văn Bình", "3": "Tiếng Anh-Nguyễn Trà Mi", "4": "Tiếng Anh-Nguyễn Trà Mi", "5": ""}}, "3": {"S": {"1": "Oxford E-GVNN(QN)", "2": "Oxford E-GVNN(QN)", "3": "Ngữ văn-Tưởng Tài Diệu Thư", "4": "Ngữ văn-Tưởng Tài Diệu Thư", "5": ""}, "C": {"1": "Tiếng Anh-Nguyễn Trà Mi", "2": "Lịch sử và Địa lí_Lịch sử-Lương Ngọc Duyên", "3": "Toán-Nguyễn Thị Bảo Khanh", "4": "Toán-Nguyễn Thị Bảo Khanh", "5": ""}}, "4": {"S": {"1": "Toán-Nguyễn Thị Bảo Khanh", "2": "Toán-Nguyễn Thị Bảo Khanh", "3": "Coding-Ngô Thị Huyền Ngân", "4": "Coding-Ngô Thị Huyền Ngân", "5": ""}, "C": {"1": "Ngữ văn-Tưởng Tài Diệu Thư", "2": "Ngữ văn-Tưởng Tài Diệu Thư", "3": "Oxford English (NN)-Grechelle Balaba Sol", "4": "Oxford English (NN)-Grechelle Balaba Sol", "5": ""}}, "5": {"S": {"1": "Oxford English (VN)-Nguyễn Trà Mi", "2": "Supplementary English-Nguyễn Trà Mi", "3": "Âm nhạc-Nguyễn Thị Trinh Ngu", "4": "Ngữ văn-Tưởng Tài Diệu Thư", "5": ""}, "C": {"1": "Khoa học tự nhiên-Nguyễn Anh Thoa", "2": "Khoa học tự nhiên-Nguyễn Anh Thoa", "3": "Toán-Nguyễn Thị Bảo Khanh", "4": "Toán-Nguyễn Thị Bảo Khanh", "5": ""}}, "6": {"S": {"1": "Âm nhạc-Nguyễn Thị Trinh Ngu", "2": "Khoa học tự nhiên-Nguyễn Anh Thoa", "3": "Khoa học tự nhiên-Nguyễn Anh Thoa", "4": "Lịch sử và Địa lý_ Địa lí-Lương Ngọc Duyên", "5": ""}, "C": {"1": "Giáo dục công dân-Lương Duy Gia Hân", "2": "Công nghệ-Trần T.Trúc Quỳnh", "3": "HĐTN-HN-Nguyễn Trà Mi", "4": "HĐTN-HN-Nguyễn Trà Mi", "5": ""}}, "7": {"S": {"1": "", "2": "", "3": "", "4": "", "5": ""}, "C": {"1": "", "2": "", "3": "", "4": "", "5": ""}}}, "7A3": {"2": {"S": {"1": "HĐTN-HN-Bùi Thanh Tâm", "2": "Oxford E-GVNN(QN)", "3": "Khoa học tự nhiên-Lê Thị Thuỷ Trúc", "4": "Khoa học tự nhiên-Lê Thị Thuỷ Trúc", "5": ""}, "C": {"1": "Toán-Nguyễn Đào Như Ngọc", "2": "Toán-Nguyễn Đào Như Ngọc", "3": "Giáo dục thể chất-Nguyễn Văn Bình", "4": "Giáo dục thể chất-Nguyễn Văn Bình", "5": ""}}, "3": {"S": {"1": "Toán-Nguyễn Đào Như Ngọc", "2": "Toán-Nguyễn Đào Như Ngọc", "3": "Công nghệ-Trần T.Trúc Quỳnh", "4": "Ngữ văn-Nguyễn Thị Hoàn", "5": ""}, "C": {"1": "Lịch sử và Địa lý_ Địa lí-Dương T. Thu Nhung", "2": "Tin học-Nguyễn A. Thu Uyên", "3": "Oxford English (NN)-Gianluigi Mazzilli", "4": "Oxford English (NN)-Gianluigi Mazzilli", "5": ""}}, "4": {"S": {"1": "Tiếng Anh-Huỳnh Thị Thu Hồng", "2": "Tiếng Anh-Huỳnh Thị Thu Hồng", "3": "Coding-Bùi Thanh Tâm", "4": "Coding-Bùi Thanh Tâm", "5": ""}, "C": {"1": "Giáo dục công dân-Lương Duy Gia Hân", "2": "Lịch sử và Địa lí_Lịch sử-Cao V. Thế", "3": "Toán-Nguyễn Đào Như Ngọc", "4": "Toán-Nguyễn Đào Như Ngọc", "5": ""}}, "5": {"S": {"1": "HĐTN-HN-Bùi Thanh Tâm", "2": "Âm nhạc-Nguyễn Thị Trinh Ngu", "3": "Oxford English (NN)-Gianluigi Mazzilli", "4": "Oxford English (NN)-Gianluigi Mazzilli", "5": ""}, "C": {"1": "Ngữ văn-Nguyễn Thị Hoàn", "2": "Ngữ văn-Nguyễn Thị Hoàn", "3": "Khoa học tự nhiên-Lê Thị Thuỷ Trúc", "4": "Khoa học tự nhiên-Lê Thị Thuỷ Trúc", "5": ""}}, "6": {"S": {"1": "Lịch sử và Địa lý_ Địa lí-Dương T. Thu Nhung", "2": "Âm nhạc-Nguyễn Thị Trinh Ngu", "3": "Tiếng Anh-Huỳnh Thị Thu Hồng", "4": "Oxford English (VN)-Huỳnh Thị Thu Hồng", "5": ""}, "C": {"1": "Ngữ văn-Nguyễn Thị Hoàn", "2": "Ngữ văn-Nguyễn Thị Hoàn", "3": "Supplementary English-Huỳnh Thị Thu Hồng", "4": "HĐTN-HN-Bùi Thanh Tâm", "5": ""}}, "7": {"S": {"1": "", "2": "", "3": "", "4": "", "5": ""}, "C": {"1": "", "2": "", "3": "", "4": "", "5": ""}}}, "8A1": {"2": {"S": {"1": "HĐTN-HN-Nguyễn Đ. Lộc Anh", "2": "Lịch sử và Địa lý_ Địa lí-Dương T. Thu Nhung", "3": "Mĩ thuật-Đinh Thị Thảo", "4": "Coding-Huỳnh Thị Tiểu Linh", "5": ""}, "C": {"1": "Khoa học tự nhiên-Trần T.Trúc Quỳnh", "2": "Khoa học tự nhiên-Trần T.Trúc Quỳnh", "3": "Oxford English (NN)-Grechelle Balaba Sol", "4": "Oxford English (NN)-Grechelle Balaba Sol", "5": ""}}, "3": {"S": {"1": "Ngữ văn-Nguyễn Thị Hoàn", "2": "Ngữ văn-Nguyễn Thị Hoàn", "3": "Oxford English (NN)-Grechelle Balaba Sol", "4": "Oxford English (NN)-Grechelle Balaba Sol", "5": ""}, "C": {"1": "Tiếng Anh-Nguyễn Đ. Lộc Anh", "2": "Công nghệ-Nguyễn Anh Thoa", "3": "Lịch sử và Địa lí_Lịch sử-Cao V. Thế", "4": "Tin học-Nguyễn A. Thu Uyên", "5": ""}}, "4": {"S": {"1": "Khoa học tự nhiên-Trần T.Trúc Quỳnh", "2": "Khoa học tự nhiên-Trần T.Trúc Quỳnh", "3": "Toán-Nguyễn Thị Bảo Khanh", "4": "Toán-Nguyễn Thị Bảo Khanh", "5": ""}, "C": {"1": "Robotics-Ngô Thị Huyền Ngân", "2": "Ngữ văn-Nguyễn Thị Hoàn", "3": "Tiếng Anh-Nguyễn Đ. Lộc Anh", "4": "Tiếng Anh-Nguyễn Đ. Lộc Anh", "5": ""}}, "5": {"S": {"1": "Toán-Nguyễn Thị Bảo Khanh", "2": "Toán-Nguyễn Thị Bảo Khanh", "3": "Giáo dục công dân-Lương Duy Gia Hân", "4": "Oxford English (NN)-Grechelle Balaba Sol", "5": ""}, "C": {"1": "Âm nhạc-Hoàng Quốc Việt", "2": "Lịch sử và Địa lí_Lịch sử-Cao V. Thế", "3": "Ngữ văn-Nguyễn Thị Hoàn", "4": "Ngữ văn-Nguyễn Thị Hoàn", "5": ""}}, "6": {"S": {"1": "Oxford English (VN)-Nguyễn Đ. Lộc Anh", "2": "Supplementary English-Nguyễn Đ. Lộc Anh", "3": "Toán-Nguyễn Thị Bảo Khanh", "4": "Toán-Nguyễn Thị Bảo Khanh", "5": ""}, "C": {"1": "Giáo dục thể chất-Hà Nam Ninh", "2": "Giáo dục thể chất-Hà Nam Ninh", "3": "HĐTN-HN-Nguyễn Đ. Lộc Anh", "4": "HĐTN-HN-Nguyễn Đ. Lộc Anh", "5": ""}}, "7": {"S": {"1": "", "2": "", "3": "", "4": "", "5": ""}, "C": {"1": "", "2": "", "3": "", "4": "", "5": ""}}}, "8A2": {"2": {"S": {"1": "HĐTN-HN-Dương T. Thu Nhung", "2": "Tiếng Anh-Nguyễn Thị Trâm", "3": "Robotics-Ngô Thị Huyền Ngân", "4": "Mĩ thuật-Đinh Thị Thảo", "5": ""}, "C": {"1": "Coding-Huỳnh Thị Tiểu Linh", "2": "Oxford English (NN)-Grechelle Balaba Sol", "3": "Toán-Nguyễn Đào Như Ngọc", "4": "Toán-Nguyễn Đào Như Ngọc", "5": ""}}, "3": {"S": {"1": "Khoa học tự nhiên-Trần T.Trúc Quỳnh", "2": "Khoa học tự nhiên-Trần T.Trúc Quỳnh", "3": "Oxford E-GVNN(QN)", "4": "Oxford E-GVNN(QN)", "5": ""}, "C": {"1": "Ngữ văn-Tưởng Tài Diệu Thư", "2": "Ngữ văn-Tưởng Tài Diệu Thư", "3": "Lịch sử và Địa lí_Lịch sử-Lương Ngọc Duyên", "4": "Công nghệ-Nguyễn Anh Thoa", "5": ""}}, "4": {"S": {"1": "Toán-Nguyễn Đào Như Ngọc", "2": "Toán-Nguyễn Đào Như Ngọc", "3": "Giáo dục thể chất-Hà Nam Ninh", "4": "Giáo dục thể chất-Hà Nam Ninh", "5": ""}, "C": {"1": "Supplementary English-Nguyễn Thị Trâm", "2": "Oxford English (VN)-Nguyễn Thị Trâm", "3": "Ngữ văn-Tưởng Tài Diệu Thư", "4": "Ngữ văn-Tưởng Tài Diệu Thư", "5": ""}}, "5": {"S": {"1": "Giáo dục công dân-Lương Duy Gia Hân", "2": "Tiếng Anh-Nguyễn Thị Trâm", "3": "Tiếng Anh-Nguyễn Thị Trâm", "4": "Âm nhạc-Hoàng Quốc Việt", "5": ""}, "C": {"1": "Lịch sử và Địa lý_ Địa lí-Dương T. Thu Nhung", "2": "Ngữ văn-Tưởng Tài Diệu Thư", "3": "Khoa học tự nhiên-Trần T.Trúc Quỳnh", "4": "Khoa học tự nhiên-Trần T.Trúc Quỳnh", "5": ""}}, "6": {"S": {"1": "Lịch sử và Địa lí_Lịch sử-Lương Ngọc Duyên", "2": "Tin học-Nguyễn A. Thu Uyên", "3": "Toán-Nguyễn Đào Như Ngọc", "4": "Toán-Nguyễn Đào Như Ngọc", "5": ""}, "C": {"1": "Oxford English (NN)-Grechelle Balaba Sol", "2": "Oxford English (NN)-Grechelle Balaba Sol", "3": "HĐTN-HN-Dương T. Thu Nhung", "4": "HĐTN-HN-Dương T. Thu Nhung", "5": ""}}, "7": {"S": {"1": "", "2": "", "3": "", "4": "", "5": ""}, "C": {"1": "", "2": "", "3": "", "4": "", "5": ""}}}, "10A1_ELE": {"2": {"S": {"1": "", "2": "", "3": "", "4": "", "5": ""}, "C": {"1": "", "2": "", "3": "", "4": "", "5": ""}}, "3": {"S": {"1": "", "2": "", "3": "", "4": "", "5": ""}, "C": {"1": "", "2": "", "3": "Oxford English (NN)-Grechelle Balaba Sol", "4": "Oxford English (NN)-Grechelle Balaba Sol", "5": ""}}, "4": {"S": {"1": "", "2": "", "3": "", "4": "", "5": ""}, "C": {"1": "", "2": "", "3": "", "4": "", "5": ""}}, "5": {"S": {"1": "", "2": "", "3": "", "4": "", "5": ""}, "C": {"1": "", "2": "", "3": "Oxford English (VN)-Nguyễn Đ. Lộc Anh", "4": "Oxford English (VN)-Nguyễn Đ. Lộc Anh", "5": ""}}, "6": {"S": {"1": "", "2": "", "3": "", "4": "", "5": ""}, "C": {"1": "", "2": "", "3": "", "4": "", "5": ""}}, "7": {"S": {"1": "", "2": "", "3": "", "4": "", "5": ""}, "C": {"1": "", "2": "", "3": "", "4": "", "5": ""}}}, "10A1_PRE": {"2": {"S": {"1": "", "2": "", "3": "", "4": "", "5": ""}, "C": {"1": "", "2": "", "3": "", "4": "", "5": ""}}, "3": {"S": {"1": "", "2": "", "3": "", "4": "", "5": ""}, "C": {"1": "", "2": "", "3": "", "4": "", "5": ""}}, "4": {"S": {"1": "", "2": "", "3": "", "4": "", "5": ""}, "C": {"1": "", "2": "", "3": "", "4": "", "5": ""}}, "5": {"S": {"1": "", "2": "", "3": "", "4": "", "5": ""}, "C": {"1": "", "2": "", "3": "Oxford English (VN)-Huỳnh Thị Thu Hồng", "4": "Oxford English (VN)-Huỳnh Thị Thu Hồng", "5": ""}}, "6": {"S": {"1": "", "2": "", "3": "", "4": "", "5": ""}, "C": {"1": "", "2": "", "3": "", "4": "", "5": ""}}, "7": {"S": {"1": "", "2": "", "3": "", "4": "", "5": ""}, "C": {"1": "", "2": "", "3": "", "4": "", "5": ""}}}, "10A1_TN": {"2": {"S": {"1": "HĐTN-HN-Trần T.Thanh Nhi", "2": "Vật lí-Bùi Thanh Tâm", "3": "Lịch Sử-Phan Trùng Ngạn", "4": "Toán-Trần T.Thanh Nhi", "5": ""}, "C": {"1": "Sinh học-Lê Thị Thuỷ Trúc", "2": "Sinh học-Lê Thị Thuỷ Trúc", "3": "GDQP-AN-Phan Hữu Hà", "4": "AI Project-Bùi Thanh Tâm", "5": ""}}, "3": {"S": {"1": "Ngữ văn-Nguyễn Thị Cẩm Ly", "2": "HĐTN (TC văn)-Nguyễn Thị Cẩm Ly", "3": "Tiếng Anh-Nguyễn Đ. Lộc Anh", "4": "Tiếng Anh-Nguyễn Đ. Lộc Anh", "5": ""}, "C": {"1": "Hóa học-Trần T.Trúc Quỳnh", "2": "Hóa học-Trần T.Trúc Quỳnh", "3": "", "4": "", "5": ""}}, "4": {"S": {"1": "Giáo dục thể chất-Nguyễn Văn Bình", "2": "Giáo dục thể chất-Nguyễn Văn Bình", "3": "Toán-Trần T.Thanh Nhi", "4": "Toán-Trần T.Thanh Nhi", "5": ""}, "C": {"1": "Wellbeing-Võ Hồng Kính", "2": "Ngữ văn-Nguyễn Thị Cẩm Ly", "3": "Dự án PDP-Võ Hồng Kính", "4": "Dự án PDP-Võ Hồng Kính", "5": ""}}, "5": {"S": {"1": "HĐTN (TC TA)-Hoàng Quốc Việt", "2": "Tin học-Nguyễn A. Thu Uyên", "3": "Tin học-Nguyễn A. Thu Uyên", "4": "Hóa học-Trần T.Trúc Quỳnh", "5": ""}, "C": {"1": "Vật lí-Bùi Thanh Tâm", "2": "Vật lí-Bùi Thanh Tâm", "3": "", "4": "", "5": ""}}, "6": {"S": {"1": "Toán-Trần T.Thanh Nhi", "2": "Toán-Trần T.Thanh Nhi", "3": "Ngữ văn-Nguyễn Thị Cẩm Ly", "4": "Ngữ văn-Nguyễn Thị Cẩm Ly", "5": ""}, "C": {"1": "Tiếng Anh-Nguyễn Đ. Lộc Anh", "2": "Robotics-Bùi Thanh Tâm", "3": "Robotics-Bùi Thanh Tâm", "4": "HĐTN-HN(H)-Lương Duy Gia Hân", "5": ""}}, "7": {"S": {"1": "", "2": "", "3": "", "4": "", "5": ""}, "C": {"1": "", "2": "", "3": "", "4": "", "5": ""}}}, "10A2_XH": {"2": {"S": {"1": "HĐTN-HN-Phạm T. Thanh Tâm", "2": "Toán-Trần T.Thanh Nhi", "3": "Toán-Trần T.Thanh Nhi", "4": "Lịch Sử-Phan Trùng Ngạn", "5": ""}, "C": {"1": "Tiếng Anh-Huỳnh Thị Thu Hồng", "2": "GDQP-AN-Phan Hữu Hà", "3": "Địa Lí-Dương T. Thu Nhung", "4": "Địa Lí-Dương T. Thu Nhung", "5": ""}}, "3": {"S": {"1": "Tin học-Nguyễn A. Thu Uyên", "2": "Tin học-Nguyễn A. Thu Uyên", "3": "Ngữ văn-Nguyễn Thị Cẩm Ly", "4": "Ngữ văn-Nguyễn Thị Cẩm Ly", "5": ""}, "C": {"1": "Giáo dục kinh tế và pháp luật-Lương Duy Gia Hân", "2": "Giáo dục kinh tế và pháp luật-Lương Duy Gia Hân", "3": "", "4": "", "5": ""}}, "4": {"S": {"1": "Dự án PDP-Lâm Thu Ngân", "2": "AI Project-Bùi Thanh Tâm", "3": "Giáo dục thể chất-Nguyễn Văn Bình", "4": "Giáo dục thể chất-Nguyễn Văn Bình", "5": ""}, "C": {"1": "Vật lí-Bùi Thanh Tâm", "2": "Vật lí-Bùi Thanh Tâm", "3": "HĐTN (TC văn)-Nguyễn Thị Cẩm Ly", "4": "Ngữ văn-Nguyễn Thị Cẩm Ly", "5": ""}}, "5": {"S": {"1": "Địa Lí-Dương T. Thu Nhung", "2": "HĐTN (TC TA)-Hoàng Quốc Việt", "3": "Toán-Trần T.Thanh Nhi", "4": "Toán-Trần T.Thanh Nhi", "5": ""}, "C": {"1": "Lịch Sử-Phan Trùng Ngạn", "2": "Wellbeing-Nguyễn Viết Vũ", "3": "", "4": "", "5": ""}}, "6": {"S": {"1": "Ngữ văn-Nguyễn Thị Cẩm Ly", "2": "Ngữ văn-Nguyễn Thị Cẩm Ly", "3": "Robotics-Bùi Thanh Tâm", "4": "Robotics-Bùi Thanh Tâm", "5": ""}, "C": {"1": "Tiếng Anh-Huỳnh Thị Thu Hồng", "2": "Tiếng Anh-Huỳnh Thị Thu Hồng", "3": "Dự án PDP-Lâm Thu Ngân", "4": "HĐTN-HN-Phạm T. Thanh Tâm", "5": ""}}, "7": {"S": {"1": "", "2": "", "3": "", "4": "", "5": ""}, "C": {"1": "", "2": "", "3": "", "4": "", "5": ""}}}, "11A1": {"2": {"S": {"1": "HĐTN-HN-Nguyễn Thị Trâm", "2": "", "3": "", "4": "", "5": ""}, "C": {"1": "Tiếng Anh-Nguyễn Thị Trâm", "2": "Vật lí-Bùi Thanh Tâm", "3": "Vật lí-Bùi Thanh Tâm", "4": "GDQP-AN-Phan Hữu Hà", "5": ""}}, "3": {"S": {"1": "Ngữ văn-Tưởng Tài Diệu Thư", "2": "Ngữ văn-Tưởng Tài Diệu Thư", "3": "Tin học-Nguyễn A. Thu Uyên", "4": "Tin học-Nguyễn A. Thu Uyên", "5": ""}, "C": {"1": "Tiếng Anh-Nguyễn Thị Trâm", "2": "Tiếng Anh-Nguyễn Thị Trâm", "3": "Dự án PDP-Nguyễn Viết Vũ", "4": "Dự án PDP-Nguyễn Viết Vũ", "5": ""}}, "4": {"S": {"1": "Ngữ văn-Tưởng Tài Diệu Thư", "2": "Ngữ văn-Tưởng Tài Diệu Thư", "3": "Oxford English (NN)-Grechelle Balaba Sol", "4": "Oxford English (NN)-Grechelle Balaba Sol", "5": ""}, "C": {"1": "", "2": "", "3": "", "4": "", "5": ""}}, "5": {"S": {"1": "Toán-Trần T.Thanh Nhi", "2": "Toán-Trần T.Thanh Nhi", "3": "HĐTN (TC TA)-Hoàng Quốc Việt", "4": "AI Project-Bùi Thanh Tâm", "5": ""}, "C": {"1": "Dự án PDP-Nguyễn Viết Vũ", "2": "Lịch Sử-Phan Trùng Ngạn", "3": "Robotics-Bùi Thanh Tâm", "4": "Robotics-Bùi Thanh Tâm", "5": ""}}, "6": {"S": {"1": "Giáo dục thể chất-Hà Nam Ninh", "2": "Giáo dục thể chất-Hà Nam Ninh", "3": "Oxford English (VN)-Nguyễn Thị Trâm", "4": "Oxford English (VN)-Nguyễn Thị Trâm", "5": ""}, "C": {"1": "Toán-Trần T.Thanh Nhi", "2": "Toán-Trần T.Thanh Nhi", "3": "HĐTN (TC văn)-Tưởng Tài Diệu Thư", "4": "HĐTN-HN-Nguyễn Thị Trâm", "5": ""}}, "7": {"S": {"1": "", "2": "", "3": "", "4": "", "5": ""}, "C": {"1": "", "2": "", "3": "", "4": "", "5": ""}}}, "11A1_TN": {"2": {"S": {"1": "", "2": "Hóa học-Trần T.Trúc Quỳnh", "3": "Hóa học-Trần T.Trúc Quỳnh", "4": "Vật lí-Bùi Thanh Tâm", "5": ""}, "C": {"1": "", "2": "", "3": "", "4": "", "5": ""}}, "3": {"S": {"1": "", "2": "", "3": "", "4": "", "5": ""}, "C": {"1": "", "2": "", "3": "", "4": "", "5": ""}}, "4": {"S": {"1": "", "2": "", "3": "", "4": "", "5": ""}, "C": {"1": "Hóa học-Trần T.Trúc Quỳnh", "2": "Sinh học-Lê Thị Thuỷ Trúc", "3": "Sinh học-Lê Thị Thuỷ Trúc", "4": "Toán-Trần T.Thanh Nhi", "5": ""}}, "5": {"S": {"1": "", "2": "", "3": "", "4": "", "5": ""}, "C": {"1": "", "2": "", "3": "", "4": "", "5": ""}}, "6": {"S": {"1": "", "2": "", "3": "", "4": "", "5": ""}, "C": {"1": "", "2": "", "3": "", "4": "", "5": ""}}, "7": {"S": {"1": "", "2": "", "3": "", "4": "", "5": ""}, "C": {"1": "", "2": "", "3": "", "4": "", "5": ""}}}, "11A1_XH": {"2": {"S": {"1": "", "2": "Lịch Sử-Phan Trùng Ngạn", "3": "Ngữ văn-Tưởng Tài Diệu Thư", "4": "Địa Lí-Dương T. Thu Nhung", "5": ""}, "C": {"1": "", "2": "", "3": "", "4": "", "5": ""}}, "3": {"S": {"1": "", "2": "", "3": "", "4": "", "5": ""}, "C": {"1": "", "2": "", "3": "", "4": "", "5": ""}}, "4": {"S": {"1": "", "2": "", "3": "", "4": "", "5": ""}, "C": {"1": "Địa Lí-Dương T. Thu Nhung", "2": "Địa Lí-Dương T. Thu Nhung", "3": "Giáo dục kinh tế và pháp luật-Lương Duy Gia Hân", "4": "Giáo dục kinh tế và pháp luật-Lương Duy Gia Hân", "5": ""}}, "5": {"S": {"1": "", "2": "", "3": "", "4": "", "5": ""}, "C": {"1": "", "2": "", "3": "", "4": "", "5": ""}}, "6": {"S": {"1": "", "2": "", "3": "", "4": "", "5": ""}, "C": {"1": "", "2": "", "3": "", "4": "", "5": ""}}, "7": {"S": {"1": "", "2": "", "3": "", "4": "", "5": ""}, "C": {"1": "", "2": "", "3": "", "4": "", "5": ""}}}};
-    const classList = ["1A1", "1A2", "1A3", "2A1", "2A2", "2A3", "3A1", "3A2", "6A1", "6A2", "7A1", "7A2", "7A3", "8A1", "8A2", "10A1_ELE", "10A1_PRE", "10A1_TN", "10A2_XH", "11A1", "11A1_TN", "11A1_XH"];
-    const days = ["2", "3", "4", "5", "6", "7"];
-    const periods = ["1", "2", "3", "4", "5"];
+    const DATA = {"classes": ["1A1", "1A2", "1A3", "2A1", "2A2", "2A3", "3A1", "3A2", "6A1", "6A2", "7A1", "7A2", "7A3", "8A1", "8A2", "10A1_ELE", "10A1_PRE", "10A1_TN", "10A2_XH", "11A1", "11A1_TN", "11A1_XH"], "teachers": ["Bùi Thanh Tâm", "Cao V. Thế", "Dương T. Thu Nhung", "GVNN(QN)", "Gianluigi Mazzilli", "Grechelle Balaba Sol", "Hoàng Quốc Việt", "Hoàng S. Hương Lý", "Hoàng Thị Vân", "Huỳnh Thị Thu Hồng", "Huỳnh Thị Tiểu Linh", "Hà Nam Ninh", "Hồ Xuân Ni", "Lâm Thu Ngân", "Lê Hải Yến", "Lê Thị Thuỷ Trúc", "Lê Thị Yến Vi", "Lương Duy Gia Hân", "Lương Ngọc Duyên", "Mai T. Mỹ Lệ", "Nguyễn A. Thu Uyên", "Nguyễn Anh Thoa", "Nguyễn Huỳnh Hương G", "Nguyễn T. Mỹ Duyên", "Nguyễn T. Ánh Hồng", "Nguyễn Thị Bảo Khanh", "Nguyễn Thị Cẩm Ly", "Nguyễn Thị Hoàn", "Nguyễn Thị Kim Thi", "Nguyễn Thị Trinh Ngu", "Nguyễn Thị Trâm", "Nguyễn Trà Mi", "Nguyễn Viết Vũ", "Nguyễn Văn Bình", "Nguyễn Đ. Lộc Anh", "Nguyễn Đào Như Ngọc", "Ngô Thị Huyền Ngân", "Phan Hữu Hà", "Phan Trùng Ngạn", "Phạm T. Thanh Tâm", "Trần T.Thanh Nhi", "Trần T.Trúc Quỳnh", "Tưởng Tài Diệu Thư", "Võ Hồng Kính", "Văn Thị Bích Trâm", "Đinh Thị Thảo", "Đặng Xuân Khang", "Đỗ Thuỵ Hà My"], "records": [{"d": 2, "s": "S", "p": 1, "c": "1A1", "sub": "Hoạt động trải nghiệm", "t": "Nguyễn T. Ánh Hồng"}, {"d": 2, "s": "S", "p": 2, "c": "1A1", "sub": "Mĩ thuật", "t": "Đinh Thị Thảo"}, {"d": 2, "s": "S", "p": 3, "c": "1A1", "sub": "Tự nhiên và xã hội", "t": "Đỗ Thuỵ Hà My"}, {"d": 2, "s": "S", "p": 4, "c": "1A1", "sub": "Toán", "t": "Nguyễn T. Ánh Hồng"}, {"d": 2, "s": "C", "p": 1, "c": "1A1", "sub": "Tiếng Việt", "t": "Nguyễn T. Ánh Hồng"}, {"d": 2, "s": "C", "p": 2, "c": "1A1", "sub": "Tiếng Việt", "t": "Nguyễn T. Ánh Hồng"}, {"d": 2, "s": "C", "p": 3, "c": "1A1", "sub": "Oxford English (NN)", "t": "Gianluigi Mazzilli"}, {"d": 2, "s": "C", "p": 4, "c": "1A1", "sub": "Oxford English (NN)", "t": "Gianluigi Mazzilli"}, {"d": 3, "s": "S", "p": 1, "c": "1A1", "sub": "Tự nhiên và xã hội", "t": "Đỗ Thuỵ Hà My"}, {"d": 3, "s": "S", "p": 2, "c": "1A1", "sub": "Văn hoá đọc", "t": "Nguyễn T. Ánh Hồng"}, {"d": 3, "s": "S", "p": 3, "c": "1A1", "sub": "Tiếng Việt", "t": "Nguyễn T. Ánh Hồng"}, {"d": 3, "s": "S", "p": 4, "c": "1A1", "sub": "Tiếng Việt", "t": "Nguyễn T. Ánh Hồng"}, {"d": 3, "s": "C", "p": 1, "c": "1A1", "sub": "Giáo dục thể chất", "t": "Đặng Xuân Khang"}, {"d": 3, "s": "C", "p": 2, "c": "1A1", "sub": "Giáo dục thể chất", "t": "Đặng Xuân Khang"}, {"d": 3, "s": "C", "p": 3, "c": "1A1", "sub": "Toán", "t": "Nguyễn T. Ánh Hồng"}, {"d": 3, "s": "C", "p": 4, "c": "1A1", "sub": "Đạo đức", "t": "Nguyễn T. Ánh Hồng"}, {"d": 4, "s": "S", "p": 1, "c": "1A1", "sub": "Âm nhạc", "t": "Lê Thị Yến Vi"}, {"d": 4, "s": "S", "p": 2, "c": "1A1", "sub": "Toán", "t": "Nguyễn T. Ánh Hồng"}, {"d": 4, "s": "S", "p": 3, "c": "1A1", "sub": "Oxford E", "t": "GVNN(QN)"}, {"d": 4, "s": "S", "p": 4, "c": "1A1", "sub": "Oxford E", "t": "GVNN(QN)"}, {"d": 4, "s": "C", "p": 1, "c": "1A1", "sub": "Supplementary English", "t": "Nguyễn Thị Kim Thi"}, {"d": 4, "s": "C", "p": 2, "c": "1A1", "sub": "Supplementary English", "t": "Nguyễn Thị Kim Thi"}, {"d": 4, "s": "C", "p": 3, "c": "1A1", "sub": "Tiếng Việt", "t": "Nguyễn T. Ánh Hồng"}, {"d": 4, "s": "C", "p": 4, "c": "1A1", "sub": "Tiếng Việt", "t": "Nguyễn T. Ánh Hồng"}, {"d": 5, "s": "S", "p": 1, "c": "1A1", "sub": "Tiếng Việt", "t": "Nguyễn T. Ánh Hồng"}, {"d": 5, "s": "S", "p": 2, "c": "1A1", "sub": "Tiếng Việt", "t": "Nguyễn T. Ánh Hồng"}, {"d": 5, "s": "S", "p": 3, "c": "1A1", "sub": "STEM", "t": "Ngô Thị Huyền Ngân"}, {"d": 5, "s": "S", "p": 4, "c": "1A1", "sub": "STEM", "t": "Ngô Thị Huyền Ngân"}, {"d": 5, "s": "C", "p": 1, "c": "1A1", "sub": "Tiếng Việt", "t": "Nguyễn T. Ánh Hồng"}, {"d": 5, "s": "C", "p": 2, "c": "1A1", "sub": "Tiếng Việt", "t": "Nguyễn T. Ánh Hồng"}, {"d": 5, "s": "C", "p": 3, "c": "1A1", "sub": "Tiếng Anh", "t": "Nguyễn Thị Kim Thi"}, {"d": 5, "s": "C", "p": 4, "c": "1A1", "sub": "Tiếng Anh", "t": "Nguyễn Thị Kim Thi"}, {"d": 6, "s": "S", "p": 1, "c": "1A1", "sub": "Tiếng Việt", "t": "Nguyễn T. Ánh Hồng"}, {"d": 6, "s": "S", "p": 2, "c": "1A1", "sub": "Tiếng Việt", "t": "Nguyễn T. Ánh Hồng"}, {"d": 6, "s": "S", "p": 3, "c": "1A1", "sub": "Oxford English (NN)", "t": "Gianluigi Mazzilli"}, {"d": 6, "s": "S", "p": 4, "c": "1A1", "sub": "Oxford English (NN)", "t": "Gianluigi Mazzilli"}, {"d": 6, "s": "C", "p": 1, "c": "1A1", "sub": "Supplementary English", "t": "Nguyễn Thị Kim Thi"}, {"d": 6, "s": "C", "p": 2, "c": "1A1", "sub": "Supplementary English", "t": "Nguyễn Thị Kim Thi"}, {"d": 6, "s": "C", "p": 3, "c": "1A1", "sub": "Hoạt động trải nghiệm", "t": "Nguyễn T. Ánh Hồng"}, {"d": 6, "s": "C", "p": 4, "c": "1A1", "sub": "Hoạt động trải nghiệm", "t": "Nguyễn T. Ánh Hồng"}, {"d": 2, "s": "S", "p": 1, "c": "1A2", "sub": "Hoạt động trải nghiệm", "t": "Lê Hải Yến"}, {"d": 2, "s": "S", "p": 2, "c": "1A2", "sub": "Oxford English (NN)", "t": "Gianluigi Mazzilli"}, {"d": 2, "s": "S", "p": 3, "c": "1A2", "sub": "Oxford English (NN)", "t": "Gianluigi Mazzilli"}, {"d": 2, "s": "S", "p": 4, "c": "1A2", "sub": "Tiếng Việt", "t": "Lê Hải Yến"}, {"d": 2, "s": "C", "p": 1, "c": "1A2", "sub": "Toán", "t": "Lê Hải Yến"}, {"d": 2, "s": "C", "p": 2, "c": "1A2", "sub": "Mĩ thuật", "t": "Đinh Thị Thảo"}, {"d": 2, "s": "C", "p": 3, "c": "1A2", "sub": "Tiếng Anh", "t": "Nguyễn Thị Kim Thi"}, {"d": 2, "s": "C", "p": 4, "c": "1A2", "sub": "Tiếng Anh", "t": "Nguyễn Thị Kim Thi"}, {"d": 3, "s": "S", "p": 1, "c": "1A2", "sub": "Tiếng Việt", "t": "Lê Hải Yến"}, {"d": 3, "s": "S", "p": 2, "c": "1A2", "sub": "Âm nhạc", "t": "Lê Thị Yến Vi"}, {"d": 3, "s": "S", "p": 3, "c": "1A2", "sub": "Giáo dục thể chất", "t": "Đặng Xuân Khang"}, {"d": 3, "s": "S", "p": 4, "c": "1A2", "sub": "Giáo dục thể chất", "t": "Đặng Xuân Khang"}, {"d": 3, "s": "C", "p": 1, "c": "1A2", "sub": "Tiếng Việt", "t": "Lê Hải Yến"}, {"d": 3, "s": "C", "p": 2, "c": "1A2", "sub": "Tiếng Việt", "t": "Lê Hải Yến"}, {"d": 3, "s": "C", "p": 3, "c": "1A2", "sub": "Supplementary English", "t": "Nguyễn Thị Kim Thi"}, {"d": 3, "s": "C", "p": 4, "c": "1A2", "sub": "Supplementary English", "t": "Nguyễn Thị Kim Thi"}, {"d": 4, "s": "S", "p": 1, "c": "1A2", "sub": "STEM", "t": "Ngô Thị Huyền Ngân"}, {"d": 4, "s": "S", "p": 2, "c": "1A2", "sub": "STEM", "t": "Ngô Thị Huyền Ngân"}, {"d": 4, "s": "S", "p": 3, "c": "1A2", "sub": "Toán", "t": "Lê Hải Yến"}, {"d": 4, "s": "S", "p": 4, "c": "1A2", "sub": "Tự nhiên và xã hội", "t": "Đỗ Thuỵ Hà My"}, {"d": 4, "s": "C", "p": 1, "c": "1A2", "sub": "Oxford E", "t": "GVNN(QN)"}, {"d": 4, "s": "C", "p": 2, "c": "1A2", "sub": "Oxford E", "t": "GVNN(QN)"}, {"d": 4, "s": "C", "p": 3, "c": "1A2", "sub": "Tiếng Việt", "t": "Lê Hải Yến"}, {"d": 4, "s": "C", "p": 4, "c": "1A2", "sub": "Tiếng Việt", "t": "Lê Hải Yến"}, {"d": 5, "s": "S", "p": 1, "c": "1A2", "sub": "Tiếng Việt", "t": "Lê Hải Yến"}, {"d": 5, "s": "S", "p": 2, "c": "1A2", "sub": "Tiếng Việt", "t": "Lê Hải Yến"}, {"d": 5, "s": "S", "p": 3, "c": "1A2", "sub": "Văn hoá đọc", "t": "Lê Hải Yến"}, {"d": 5, "s": "S", "p": 4, "c": "1A2", "sub": "Tự nhiên và xã hội", "t": "Đỗ Thuỵ Hà My"}, {"d": 5, "s": "C", "p": 1, "c": "1A2", "sub": "Tiếng Việt", "t": "Lê Hải Yến"}, {"d": 5, "s": "C", "p": 2, "c": "1A2", "sub": "Tiếng Việt", "t": "Lê Hải Yến"}, {"d": 5, "s": "C", "p": 3, "c": "1A2", "sub": "Oxford English (NN)", "t": "Gianluigi Mazzilli"}, {"d": 5, "s": "C", "p": 4, "c": "1A2", "sub": "Oxford English (NN)", "t": "Gianluigi Mazzilli"}, {"d": 6, "s": "S", "p": 1, "c": "1A2", "sub": "Supplementary English", "t": "Nguyễn Thị Kim Thi"}, {"d": 6, "s": "S", "p": 2, "c": "1A2", "sub": "Supplementary English", "t": "Nguyễn Thị Kim Thi"}, {"d": 6, "s": "S", "p": 3, "c": "1A2", "sub": "Toán", "t": "Lê Hải Yến"}, {"d": 6, "s": "S", "p": 4, "c": "1A2", "sub": "Đạo đức", "t": "Lê Hải Yến"}, {"d": 6, "s": "C", "p": 1, "c": "1A2", "sub": "Tiếng Việt", "t": "Lê Hải Yến"}, {"d": 6, "s": "C", "p": 2, "c": "1A2", "sub": "Tiếng Việt", "t": "Lê Hải Yến"}, {"d": 6, "s": "C", "p": 3, "c": "1A2", "sub": "Hoạt động trải nghiệm", "t": "Lê Hải Yến"}, {"d": 6, "s": "C", "p": 4, "c": "1A2", "sub": "Hoạt động trải nghiệm", "t": "Lê Hải Yến"}, {"d": 2, "s": "S", "p": 1, "c": "1A3", "sub": "Hoạt động trải nghiệm", "t": "Văn Thị Bích Trâm"}, {"d": 2, "s": "S", "p": 2, "c": "1A3", "sub": "Văn hoá đọc", "t": "Văn Thị Bích Trâm"}, {"d": 2, "s": "S", "p": 3, "c": "1A3", "sub": "Supplementary English", "t": "Nguyễn Trà Mi"}, {"d": 2, "s": "S", "p": 4, "c": "1A3", "sub": "Supplementary English", "t": "Nguyễn Trà Mi"}, {"d": 2, "s": "C", "p": 1, "c": "1A3", "sub": "Tiếng Việt", "t": "Văn Thị Bích Trâm"}, {"d": 2, "s": "C", "p": 2, "c": "1A3", "sub": "Tiếng Việt", "t": "Văn Thị Bích Trâm"}, {"d": 2, "s": "C", "p": 3, "c": "1A3", "sub": "Mĩ thuật", "t": "Đinh Thị Thảo"}, {"d": 2, "s": "C", "p": 4, "c": "1A3", "sub": "Tự nhiên và xã hội", "t": "Đỗ Thuỵ Hà My"}, {"d": 3, "s": "S", "p": 1, "c": "1A3", "sub": "Tiếng Việt", "t": "Văn Thị Bích Trâm"}, {"d": 3, "s": "S", "p": 2, "c": "1A3", "sub": "Tiếng Việt", "t": "Văn Thị Bích Trâm"}, {"d": 3, "s": "S", "p": 3, "c": "1A3", "sub": "Toán", "t": "Văn Thị Bích Trâm"}, {"d": 3, "s": "S", "p": 4, "c": "1A3", "sub": "Âm nhạc", "t": "Lê Thị Yến Vi"}, {"d": 3, "s": "C", "p": 1, "c": "1A3", "sub": "Oxford English (NN)", "t": "Gianluigi Mazzilli"}, {"d": 3, "s": "C", "p": 2, "c": "1A3", "sub": "Oxford English (NN)", "t": "Gianluigi Mazzilli"}, {"d": 3, "s": "C", "p": 3, "c": "1A3", "sub": "Tiếng Việt", "t": "Văn Thị Bích Trâm"}, {"d": 3, "s": "C", "p": 4, "c": "1A3", "sub": "Tiếng Việt", "t": "Văn Thị Bích Trâm"}, {"d": 4, "s": "S", "p": 1, "c": "1A3", "sub": "Oxford E", "t": "GVNN(QN)"}, {"d": 4, "s": "S", "p": 2, "c": "1A3", "sub": "Oxford E", "t": "GVNN(QN)"}, {"d": 4, "s": "S", "p": 3, "c": "1A3", "sub": "Tiếng Việt", "t": "Văn Thị Bích Trâm"}, {"d": 4, "s": "S", "p": 4, "c": "1A3", "sub": "Tiếng Việt", "t": "Văn Thị Bích Trâm"}, {"d": 4, "s": "C", "p": 1, "c": "1A3", "sub": "Tiếng Anh", "t": "Nguyễn Trà Mi"}, {"d": 4, "s": "C", "p": 2, "c": "1A3", "sub": "Tiếng Anh", "t": "Nguyễn Trà Mi"}, {"d": 4, "s": "C", "p": 3, "c": "1A3", "sub": "Đạo đức", "t": "Văn Thị Bích Trâm"}, {"d": 4, "s": "C", "p": 4, "c": "1A3", "sub": "Tiếng Việt", "t": "Văn Thị Bích Trâm"}, {"d": 5, "s": "S", "p": 1, "c": "1A3", "sub": "Oxford English (NN)", "t": "Gianluigi Mazzilli"}, {"d": 5, "s": "S", "p": 2, "c": "1A3", "sub": "Oxford English (NN)", "t": "Gianluigi Mazzilli"}, {"d": 5, "s": "S", "p": 3, "c": "1A3", "sub": "Tiếng Việt", "t": "Văn Thị Bích Trâm"}, {"d": 5, "s": "S", "p": 4, "c": "1A3", "sub": "Tiếng Việt", "t": "Văn Thị Bích Trâm"}, {"d": 5, "s": "C", "p": 1, "c": "1A3", "sub": "STEM", "t": "Ngô Thị Huyền Ngân"}, {"d": 5, "s": "C", "p": 2, "c": "1A3", "sub": "STEM", "t": "Ngô Thị Huyền Ngân"}, {"d": 5, "s": "C", "p": 3, "c": "1A3", "sub": "Giáo dục thể chất", "t": "Hà Nam Ninh"}, {"d": 5, "s": "C", "p": 4, "c": "1A3", "sub": "Giáo dục thể chất", "t": "Hà Nam Ninh"}, {"d": 6, "s": "S", "p": 1, "c": "1A3", "sub": "Supplementary English", "t": "Nguyễn Trà Mi"}, {"d": 6, "s": "S", "p": 2, "c": "1A3", "sub": "Supplementary English", "t": "Nguyễn Trà Mi"}, {"d": 6, "s": "S", "p": 3, "c": "1A3", "sub": "Tự nhiên và xã hội", "t": "Đỗ Thuỵ Hà My"}, {"d": 6, "s": "S", "p": 4, "c": "1A3", "sub": "Tiếng Việt", "t": "Văn Thị Bích Trâm"}, {"d": 6, "s": "C", "p": 1, "c": "1A3", "sub": "Toán", "t": "Văn Thị Bích Trâm"}, {"d": 6, "s": "C", "p": 2, "c": "1A3", "sub": "Toán", "t": "Văn Thị Bích Trâm"}, {"d": 6, "s": "C", "p": 3, "c": "1A3", "sub": "Hoạt động trải nghiệm", "t": "Văn Thị Bích Trâm"}, {"d": 6, "s": "C", "p": 4, "c": "1A3", "sub": "Hoạt động trải nghiệm", "t": "Văn Thị Bích Trâm"}, {"d": 2, "s": "S", "p": 1, "c": "2A1", "sub": "Hoạt động trải nghiệm", "t": "Hoàng S. Hương Lý"}, {"d": 2, "s": "S", "p": 2, "c": "2A1", "sub": "Tiếng Anh", "t": "Nguyễn T. Mỹ Duyên"}, {"d": 2, "s": "S", "p": 3, "c": "2A1", "sub": "Tiếng Anh", "t": "Nguyễn T. Mỹ Duyên"}, {"d": 2, "s": "S", "p": 4, "c": "2A1", "sub": "Tự nhiên và xã hội", "t": "Đỗ Thuỵ Hà My"}, {"d": 2, "s": "C", "p": 1, "c": "2A1", "sub": "Tiếng Việt", "t": "Hoàng S. Hương Lý"}, {"d": 2, "s": "C", "p": 2, "c": "2A1", "sub": "Tiếng Việt", "t": "Hoàng S. Hương Lý"}, {"d": 2, "s": "C", "p": 3, "c": "2A1", "sub": "Supplementary English", "t": "Nguyễn T. Mỹ Duyên"}, {"d": 2, "s": "C", "p": 4, "c": "2A1", "sub": "Supplementary English", "t": "Nguyễn T. Mỹ Duyên"}, {"d": 3, "s": "S", "p": 1, "c": "2A1", "sub": "Giáo dục thể chất", "t": "Đặng Xuân Khang"}, {"d": 3, "s": "S", "p": 2, "c": "2A1", "sub": "Giáo dục thể chất", "t": "Đặng Xuân Khang"}, {"d": 3, "s": "S", "p": 3, "c": "2A1", "sub": "Tiếng Việt", "t": "Hoàng S. Hương Lý"}, {"d": 3, "s": "S", "p": 4, "c": "2A1", "sub": "Tiếng Việt", "t": "Hoàng S. Hương Lý"}, {"d": 3, "s": "C", "p": 1, "c": "2A1", "sub": "Toán", "t": "Hoàng S. Hương Lý"}, {"d": 3, "s": "C", "p": 2, "c": "2A1", "sub": "Đạo đức", "t": "Đỗ Thuỵ Hà My"}, {"d": 3, "s": "C", "p": 3, "c": "2A1", "sub": "Tiếng Việt", "t": "Hoàng S. Hương Lý"}, {"d": 3, "s": "C", "p": 4, "c": "2A1", "sub": "Tiếng Việt", "t": "Hoàng S. Hương Lý"}, {"d": 4, "s": "S", "p": 1, "c": "2A1", "sub": "Oxford English (NN)", "t": "Gianluigi Mazzilli"}, {"d": 4, "s": "S", "p": 2, "c": "2A1", "sub": "Oxford English (NN)", "t": "Gianluigi Mazzilli"}, {"d": 4, "s": "S", "p": 3, "c": "2A1", "sub": "Mĩ thuật", "t": "Đinh Thị Thảo"}, {"d": 4, "s": "S", "p": 4, "c": "2A1", "sub": "Âm nhạc", "t": "Lê Thị Yến Vi"}, {"d": 4, "s": "C", "p": 1, "c": "2A1", "sub": "STEM", "t": "Huỳnh Thị Tiểu Linh"}, {"d": 4, "s": "C", "p": 2, "c": "2A1", "sub": "STEM", "t": "Huỳnh Thị Tiểu Linh"}, {"d": 4, "s": "C", "p": 3, "c": "2A1", "sub": "Toán", "t": "Hoàng S. Hương Lý"}, {"d": 4, "s": "C", "p": 4, "c": "2A1", "sub": "Toán", "t": "Hoàng S. Hương Lý"}, {"d": 5, "s": "S", "p": 1, "c": "2A1", "sub": "Toán", "t": "Hoàng S. Hương Lý"}, {"d": 5, "s": "S", "p": 2, "c": "2A1", "sub": "Toán", "t": "Hoàng S. Hương Lý"}, {"d": 5, "s": "S", "p": 3, "c": "2A1", "sub": "Oxford English (VN)", "t": "Nguyễn T. Mỹ Duyên"}, {"d": 5, "s": "S", "p": 4, "c": "2A1", "sub": "Oxford English (VN)", "t": "Nguyễn T. Mỹ Duyên"}, {"d": 5, "s": "C", "p": 1, "c": "2A1", "sub": "Tiếng Việt", "t": "Hoàng S. Hương Lý"}, {"d": 5, "s": "C", "p": 2, "c": "2A1", "sub": "Tiếng Việt", "t": "Hoàng S. Hương Lý"}, {"d": 5, "s": "C", "p": 3, "c": "2A1", "sub": "Robotics", "t": "Ngô Thị Huyền Ngân"}, {"d": 5, "s": "C", "p": 4, "c": "2A1", "sub": "Robotics", "t": "Ngô Thị Huyền Ngân"}, {"d": 6, "s": "S", "p": 1, "c": "2A1", "sub": "Oxford English (NN)", "t": "Gianluigi Mazzilli"}, {"d": 6, "s": "S", "p": 2, "c": "2A1", "sub": "Oxford English (NN)", "t": "Gianluigi Mazzilli"}, {"d": 6, "s": "S", "p": 3, "c": "2A1", "sub": "Tiếng Việt", "t": "Hoàng S. Hương Lý"}, {"d": 6, "s": "S", "p": 4, "c": "2A1", "sub": "Tiếng Việt", "t": "Hoàng S. Hương Lý"}, {"d": 6, "s": "C", "p": 1, "c": "2A1", "sub": "Văn hoá đọc", "t": "Hoàng S. Hương Lý"}, {"d": 6, "s": "C", "p": 2, "c": "2A1", "sub": "Tự nhiên và xã hội", "t": "Đỗ Thuỵ Hà My"}, {"d": 6, "s": "C", "p": 3, "c": "2A1", "sub": "Hoạt động trải nghiệm", "t": "Hoàng S. Hương Lý"}, {"d": 6, "s": "C", "p": 4, "c": "2A1", "sub": "Hoạt động trải nghiệm", "t": "Hoàng S. Hương Lý"}, {"d": 2, "s": "S", "p": 1, "c": "2A2", "sub": "Hoạt động trải nghiệm", "t": "Nguyễn Huỳnh Hương G"}, {"d": 2, "s": "S", "p": 2, "c": "2A2", "sub": "Tự nhiên và xã hội", "t": "Đỗ Thuỵ Hà My"}, {"d": 2, "s": "S", "p": 3, "c": "2A2", "sub": "Tiếng Việt", "t": "Nguyễn Huỳnh Hương G"}, {"d": 2, "s": "S", "p": 4, "c": "2A2", "sub": "Tiếng Việt", "t": "Nguyễn Huỳnh Hương G"}, {"d": 2, "s": "C", "p": 1, "c": "2A2", "sub": "Oxford English (VN)", "t": "Nguyễn T. Mỹ Duyên"}, {"d": 2, "s": "C", "p": 2, "c": "2A2", "sub": "Oxford English (VN)", "t": "Nguyễn T. Mỹ Duyên"}, {"d": 2, "s": "C", "p": 3, "c": "2A2", "sub": "Giáo dục thể chất", "t": "Hà Nam Ninh"}, {"d": 2, "s": "C", "p": 4, "c": "2A2", "sub": "Giáo dục thể chất", "t": "Hà Nam Ninh"}, {"d": 3, "s": "S", "p": 1, "c": "2A2", "sub": "Toán", "t": "Nguyễn Huỳnh Hương G"}, {"d": 3, "s": "S", "p": 2, "c": "2A2", "sub": "Toán", "t": "Nguyễn Huỳnh Hương G"}, {"d": 3, "s": "S", "p": 3, "c": "2A2", "sub": "Âm nhạc", "t": "Lê Thị Yến Vi"}, {"d": 3, "s": "S", "p": 4, "c": "2A2", "sub": "Tiếng Việt", "t": "Nguyễn Huỳnh Hương G"}, {"d": 3, "s": "C", "p": 1, "c": "2A2", "sub": "Tiếng Việt", "t": "Nguyễn Huỳnh Hương G"}, {"d": 3, "s": "C", "p": 2, "c": "2A2", "sub": "Tiếng Việt", "t": "Nguyễn Huỳnh Hương G"}, {"d": 3, "s": "C", "p": 3, "c": "2A2", "sub": "STEM", "t": "Huỳnh Thị Tiểu Linh"}, {"d": 3, "s": "C", "p": 4, "c": "2A2", "sub": "STEM", "t": "Huỳnh Thị Tiểu Linh"}, {"d": 4, "s": "S", "p": 1, "c": "2A2", "sub": "Mĩ thuật", "t": "Đinh Thị Thảo"}, {"d": 4, "s": "S", "p": 2, "c": "2A2", "sub": "Toán", "t": "Nguyễn Huỳnh Hương G"}, {"d": 4, "s": "S", "p": 3, "c": "2A2", "sub": "Oxford English (NN)", "t": "Gianluigi Mazzilli"}, {"d": 4, "s": "S", "p": 4, "c": "2A2", "sub": "Oxford English (NN)", "t": "Gianluigi Mazzilli"}, {"d": 4, "s": "C", "p": 1, "c": "2A2", "sub": "Tiếng Anh", "t": "Nguyễn T. Mỹ Duyên"}, {"d": 4, "s": "C", "p": 2, "c": "2A2", "sub": "Tiếng Anh", "t": "Nguyễn T. Mỹ Duyên"}, {"d": 4, "s": "C", "p": 3, "c": "2A2", "sub": "Tiếng Việt", "t": "Nguyễn Huỳnh Hương G"}, {"d": 4, "s": "C", "p": 4, "c": "2A2", "sub": "Tự nhiên và xã hội", "t": "Đỗ Thuỵ Hà My"}, {"d": 5, "s": "S", "p": 1, "c": "2A2", "sub": "Văn hoá đọc", "t": "Nguyễn Huỳnh Hương G"}, {"d": 5, "s": "S", "p": 2, "c": "2A2", "sub": "Đạo đức", "t": "Đỗ Thuỵ Hà My"}, {"d": 5, "s": "S", "p": 3, "c": "2A2", "sub": "Tiếng Việt", "t": "Nguyễn Huỳnh Hương G"}, {"d": 5, "s": "S", "p": 4, "c": "2A2", "sub": "Tiếng Việt", "t": "Nguyễn Huỳnh Hương G"}, {"d": 5, "s": "C", "p": 1, "c": "2A2", "sub": "Oxford English (NN)", "t": "Gianluigi Mazzilli"}, {"d": 5, "s": "C", "p": 2, "c": "2A2", "sub": "Oxford English (NN)", "t": "Gianluigi Mazzilli"}, {"d": 5, "s": "C", "p": 3, "c": "2A2", "sub": "Toán", "t": "Nguyễn Huỳnh Hương G"}, {"d": 5, "s": "C", "p": 4, "c": "2A2", "sub": "Toán", "t": "Nguyễn Huỳnh Hương G"}, {"d": 6, "s": "S", "p": 1, "c": "2A2", "sub": "Robotics", "t": "Huỳnh Thị Tiểu Linh"}, {"d": 6, "s": "S", "p": 2, "c": "2A2", "sub": "Robotics", "t": "Huỳnh Thị Tiểu Linh"}, {"d": 6, "s": "S", "p": 3, "c": "2A2", "sub": "Tiếng Việt", "t": "Nguyễn Huỳnh Hương G"}, {"d": 6, "s": "S", "p": 4, "c": "2A2", "sub": "Tiếng Việt", "t": "Nguyễn Huỳnh Hương G"}, {"d": 6, "s": "C", "p": 1, "c": "2A2", "sub": "Supplementary English", "t": "Nguyễn T. Mỹ Duyên"}, {"d": 6, "s": "C", "p": 2, "c": "2A2", "sub": "Supplementary English", "t": "Nguyễn T. Mỹ Duyên"}, {"d": 6, "s": "C", "p": 3, "c": "2A2", "sub": "Hoạt động trải nghiệm", "t": "Nguyễn Huỳnh Hương G"}, {"d": 6, "s": "C", "p": 4, "c": "2A2", "sub": "Hoạt động trải nghiệm", "t": "Nguyễn Huỳnh Hương G"}, {"d": 2, "s": "S", "p": 1, "c": "2A3", "sub": "Hoạt động trải nghiệm", "t": "Mai T. Mỹ Lệ"}, {"d": 2, "s": "S", "p": 2, "c": "2A3", "sub": "Tiếng Việt", "t": "Mai T. Mỹ Lệ"}, {"d": 2, "s": "S", "p": 3, "c": "2A3", "sub": "Tiếng Việt", "t": "Mai T. Mỹ Lệ"}, {"d": 2, "s": "S", "p": 4, "c": "2A3", "sub": "Toán", "t": "Mai T. Mỹ Lệ"}, {"d": 2, "s": "C", "p": 1, "c": "2A3", "sub": "Oxford English (NN)", "t": "Gianluigi Mazzilli"}, {"d": 2, "s": "C", "p": 2, "c": "2A3", "sub": "Oxford English (NN)", "t": "Gianluigi Mazzilli"}, {"d": 2, "s": "C", "p": 3, "c": "2A3", "sub": "STEM", "t": "Huỳnh Thị Tiểu Linh"}, {"d": 2, "s": "C", "p": 4, "c": "2A3", "sub": "STEM", "t": "Huỳnh Thị Tiểu Linh"}, {"d": 3, "s": "S", "p": 1, "c": "2A3", "sub": "Âm nhạc", "t": "Lê Thị Yến Vi"}, {"d": 3, "s": "S", "p": 2, "c": "2A3", "sub": "Đạo đức", "t": "Đỗ Thuỵ Hà My"}, {"d": 3, "s": "S", "p": 3, "c": "2A3", "sub": "Robotics", "t": "Huỳnh Thị Tiểu Linh"}, {"d": 3, "s": "S", "p": 4, "c": "2A3", "sub": "Robotics", "t": "Huỳnh Thị Tiểu Linh"}, {"d": 3, "s": "C", "p": 1, "c": "2A3", "sub": "Tiếng Việt", "t": "Mai T. Mỹ Lệ"}, {"d": 3, "s": "C", "p": 2, "c": "2A3", "sub": "Tiếng Việt", "t": "Mai T. Mỹ Lệ"}, {"d": 3, "s": "C", "p": 3, "c": "2A3", "sub": "Giáo dục thể chất", "t": "Đặng Xuân Khang"}, {"d": 3, "s": "C", "p": 4, "c": "2A3", "sub": "Giáo dục thể chất", "t": "Đặng Xuân Khang"}, {"d": 4, "s": "S", "p": 1, "c": "2A3", "sub": "Tự nhiên và xã hội", "t": "Đỗ Thuỵ Hà My"}, {"d": 4, "s": "S", "p": 2, "c": "2A3", "sub": "Mĩ thuật", "t": "Đinh Thị Thảo"}, {"d": 4, "s": "S", "p": 3, "c": "2A3", "sub": "Supplementary English", "t": "Nguyễn Trà Mi"}, {"d": 4, "s": "S", "p": 4, "c": "2A3", "sub": "Supplementary English", "t": "Nguyễn Trà Mi"}, {"d": 4, "s": "C", "p": 1, "c": "2A3", "sub": "Oxford English (NN)", "t": "Gianluigi Mazzilli"}, {"d": 4, "s": "C", "p": 2, "c": "2A3", "sub": "Oxford English (NN)", "t": "Gianluigi Mazzilli"}, {"d": 4, "s": "C", "p": 3, "c": "2A3", "sub": "Tiếng Việt", "t": "Mai T. Mỹ Lệ"}, {"d": 4, "s": "C", "p": 4, "c": "2A3", "sub": "Tiếng Việt", "t": "Mai T. Mỹ Lệ"}, {"d": 5, "s": "S", "p": 1, "c": "2A3", "sub": "Tự nhiên và xã hội", "t": "Đỗ Thuỵ Hà My"}, {"d": 5, "s": "S", "p": 2, "c": "2A3", "sub": "Toán", "t": "Mai T. Mỹ Lệ"}, {"d": 5, "s": "S", "p": 3, "c": "2A3", "sub": "Toán", "t": "Mai T. Mỹ Lệ"}, {"d": 5, "s": "S", "p": 4, "c": "2A3", "sub": "Văn hoá đọc", "t": "Mai T. Mỹ Lệ"}, {"d": 5, "s": "C", "p": 1, "c": "2A3", "sub": "Tiếng Việt", "t": "Mai T. Mỹ Lệ"}, {"d": 5, "s": "C", "p": 2, "c": "2A3", "sub": "Tiếng Việt", "t": "Mai T. Mỹ Lệ"}, {"d": 5, "s": "C", "p": 3, "c": "2A3", "sub": "Tiếng Anh", "t": "Nguyễn Trà Mi"}, {"d": 5, "s": "C", "p": 4, "c": "2A3", "sub": "Tiếng Anh", "t": "Nguyễn Trà Mi"}, {"d": 6, "s": "S", "p": 1, "c": "2A3", "sub": "Tiếng Việt", "t": "Mai T. Mỹ Lệ"}, {"d": 6, "s": "S", "p": 2, "c": "2A3", "sub": "Tiếng Việt", "t": "Mai T. Mỹ Lệ"}, {"d": 6, "s": "S", "p": 3, "c": "2A3", "sub": "Oxford English (VN)", "t": "Nguyễn Trà Mi"}, {"d": 6, "s": "S", "p": 4, "c": "2A3", "sub": "Oxford English (VN)", "t": "Nguyễn Trà Mi"}, {"d": 6, "s": "C", "p": 1, "c": "2A3", "sub": "Toán", "t": "Mai T. Mỹ Lệ"}, {"d": 6, "s": "C", "p": 2, "c": "2A3", "sub": "Toán", "t": "Mai T. Mỹ Lệ"}, {"d": 6, "s": "C", "p": 3, "c": "2A3", "sub": "Hoạt động trải nghiệm", "t": "Mai T. Mỹ Lệ"}, {"d": 6, "s": "C", "p": 4, "c": "2A3", "sub": "Hoạt động trải nghiệm", "t": "Mai T. Mỹ Lệ"}, {"d": 2, "s": "S", "p": 1, "c": "3A1", "sub": "Hoạt động trải nghiệm", "t": "Hồ Xuân Ni"}, {"d": 2, "s": "S", "p": 2, "c": "3A1", "sub": "TH-CN (Công nghệ)", "t": "Ngô Thị Huyền Ngân"}, {"d": 2, "s": "S", "p": 3, "c": "3A1", "sub": "Tiếng Anh", "t": "Nguyễn Thị Kim Thi"}, {"d": 2, "s": "S", "p": 4, "c": "3A1", "sub": "Tiếng Anh", "t": "Nguyễn Thị Kim Thi"}, {"d": 2, "s": "C", "p": 1, "c": "3A1", "sub": "Tiếng Việt", "t": "Hồ Xuân Ni"}, {"d": 2, "s": "C", "p": 2, "c": "3A1", "sub": "Tiếng Việt", "t": "Hồ Xuân Ni"}, {"d": 2, "s": "C", "p": 3, "c": "3A1", "sub": "Oxford E", "t": "GVNN(QN)"}, {"d": 2, "s": "C", "p": 4, "c": "3A1", "sub": "Oxford E", "t": "GVNN(QN)"}, {"d": 3, "s": "S", "p": 1, "c": "3A1", "sub": "Giáo dục thể chất", "t": "Hà Nam Ninh"}, {"d": 3, "s": "S", "p": 2, "c": "3A1", "sub": "Giáo dục thể chất", "t": "Hà Nam Ninh"}, {"d": 3, "s": "S", "p": 3, "c": "3A1", "sub": "Tiếng Việt", "t": "Hồ Xuân Ni"}, {"d": 3, "s": "S", "p": 4, "c": "3A1", "sub": "Tiếng Việt", "t": "Hồ Xuân Ni"}, {"d": 3, "s": "C", "p": 1, "c": "3A1", "sub": "Supplementary English", "t": "Nguyễn Thị Kim Thi"}, {"d": 3, "s": "C", "p": 2, "c": "3A1", "sub": "Supplementary English", "t": "Nguyễn Thị Kim Thi"}, {"d": 3, "s": "C", "p": 3, "c": "3A1", "sub": "Toán", "t": "Hồ Xuân Ni"}, {"d": 3, "s": "C", "p": 4, "c": "3A1", "sub": "Toán", "t": "Hồ Xuân Ni"}, {"d": 4, "s": "S", "p": 1, "c": "3A1", "sub": "Tin học và Công nghệ (TH)", "t": "Nguyễn A. Thu Uyên"}, {"d": 4, "s": "S", "p": 2, "c": "3A1", "sub": "Âm nhạc", "t": "Lê Thị Yến Vi"}, {"d": 4, "s": "S", "p": 3, "c": "3A1", "sub": "Văn hoá đọc", "t": "Hồ Xuân Ni"}, {"d": 4, "s": "S", "p": 4, "c": "3A1", "sub": "Mĩ thuật", "t": "Đinh Thị Thảo"}, {"d": 4, "s": "C", "p": 1, "c": "3A1", "sub": "Oxford English (NN)", "t": "Grechelle Balaba Sol"}, {"d": 4, "s": "C", "p": 2, "c": "3A1", "sub": "Oxford English (NN)", "t": "Grechelle Balaba Sol"}, {"d": 4, "s": "C", "p": 3, "c": "3A1", "sub": "Tự nhiên và xã hội", "t": "Đỗ Thuỵ Hà My"}, {"d": 4, "s": "C", "p": 4, "c": "3A1", "sub": "Wellbeing", "t": "Nguyễn Viết Vũ"}, {"d": 5, "s": "S", "p": 1, "c": "3A1", "sub": "Tiếng Anh", "t": "Nguyễn Thị Kim Thi"}, {"d": 5, "s": "S", "p": 2, "c": "3A1", "sub": "Tiếng Anh", "t": "Nguyễn Thị Kim Thi"}, {"d": 5, "s": "S", "p": 3, "c": "3A1", "sub": "Toán", "t": "Hồ Xuân Ni"}, {"d": 5, "s": "S", "p": 4, "c": "3A1", "sub": "Toán", "t": "Hồ Xuân Ni"}, {"d": 5, "s": "C", "p": 1, "c": "3A1", "sub": "Tiếng Việt", "t": "Hồ Xuân Ni"}, {"d": 5, "s": "C", "p": 2, "c": "3A1", "sub": "Tiếng Việt", "t": "Hồ Xuân Ni"}, {"d": 5, "s": "C", "p": 3, "c": "3A1", "sub": "Đạo đức", "t": "Đỗ Thuỵ Hà My"}, {"d": 5, "s": "C", "p": 4, "c": "3A1", "sub": "Tự nhiên và xã hội", "t": "Đỗ Thuỵ Hà My"}, {"d": 6, "s": "S", "p": 1, "c": "3A1", "sub": "Oxford English (NN)", "t": "Grechelle Balaba Sol"}, {"d": 6, "s": "S", "p": 2, "c": "3A1", "sub": "Oxford English (NN)", "t": "Grechelle Balaba Sol"}, {"d": 6, "s": "S", "p": 3, "c": "3A1", "sub": "Toán", "t": "Hồ Xuân Ni"}, {"d": 6, "s": "S", "p": 4, "c": "3A1", "sub": "Toán", "t": "Hồ Xuân Ni"}, {"d": 6, "s": "C", "p": 1, "c": "3A1", "sub": "Tiếng Việt", "t": "Hồ Xuân Ni"}, {"d": 6, "s": "C", "p": 2, "c": "3A1", "sub": "Tiếng Việt", "t": "Hồ Xuân Ni"}, {"d": 6, "s": "C", "p": 3, "c": "3A1", "sub": "Hoạt động trải nghiệm", "t": "Hồ Xuân Ni"}, {"d": 6, "s": "C", "p": 4, "c": "3A1", "sub": "Hoạt động trải nghiệm", "t": "Hồ Xuân Ni"}, {"d": 2, "s": "S", "p": 1, "c": "3A2", "sub": "Hoạt động trải nghiệm", "t": "Hoàng Thị Vân"}, {"d": 2, "s": "S", "p": 2, "c": "3A2", "sub": "Giáo dục thể chất", "t": "Hà Nam Ninh"}, {"d": 2, "s": "S", "p": 3, "c": "3A2", "sub": "Giáo dục thể chất", "t": "Hà Nam Ninh"}, {"d": 2, "s": "S", "p": 4, "c": "3A2", "sub": "Toán", "t": "Hoàng Thị Vân"}, {"d": 2, "s": "C", "p": 1, "c": "3A2", "sub": "Oxford E", "t": "GVNN(QN)"}, {"d": 2, "s": "C", "p": 2, "c": "3A2", "sub": "Oxford E", "t": "GVNN(QN)"}, {"d": 2, "s": "C", "p": 3, "c": "3A2", "sub": "Wellbeing", "t": "Nguyễn Viết Vũ"}, {"d": 2, "s": "C", "p": 4, "c": "3A2", "sub": "Mĩ thuật", "t": "Đinh Thị Thảo"}, {"d": 3, "s": "S", "p": 1, "c": "3A2", "sub": "Tiếng Việt", "t": "Hoàng Thị Vân"}, {"d": 3, "s": "S", "p": 2, "c": "3A2", "sub": "Tiếng Việt", "t": "Hoàng Thị Vân"}, {"d": 3, "s": "S", "p": 3, "c": "3A2", "sub": "Văn hoá đọc", "t": "Hoàng Thị Vân"}, {"d": 3, "s": "S", "p": 4, "c": "3A2", "sub": "Tự nhiên và xã hội", "t": "Đỗ Thuỵ Hà My"}, {"d": 3, "s": "C", "p": 1, "c": "3A2", "sub": "Toán", "t": "Hoàng Thị Vân"}, {"d": 3, "s": "C", "p": 2, "c": "3A2", "sub": "Toán", "t": "Hoàng Thị Vân"}, {"d": 3, "s": "C", "p": 3, "c": "3A2", "sub": "TH-CN (Công nghệ)", "t": "Ngô Thị Huyền Ngân"}, {"d": 3, "s": "C", "p": 4, "c": "3A2", "sub": "Đạo đức", "t": "Đỗ Thuỵ Hà My"}, {"d": 4, "s": "S", "p": 1, "c": "3A2", "sub": "Oxford English (NN)", "t": "Grechelle Balaba Sol"}, {"d": 4, "s": "S", "p": 2, "c": "3A2", "sub": "Oxford English (NN)", "t": "Grechelle Balaba Sol"}, {"d": 4, "s": "S", "p": 3, "c": "3A2", "sub": "Âm nhạc", "t": "Lê Thị Yến Vi"}, {"d": 4, "s": "S", "p": 4, "c": "3A2", "sub": "Tin học và Công nghệ (TH)", "t": "Nguyễn A. Thu Uyên"}, {"d": 4, "s": "C", "p": 1, "c": "3A2", "sub": "Tiếng Anh", "t": "Huỳnh Thị Thu Hồng"}, {"d": 4, "s": "C", "p": 2, "c": "3A2", "sub": "Tiếng Anh", "t": "Huỳnh Thị Thu Hồng"}, {"d": 4, "s": "C", "p": 3, "c": "3A2", "sub": "Tiếng Việt", "t": "Hoàng Thị Vân"}, {"d": 4, "s": "C", "p": 4, "c": "3A2", "sub": "Tiếng Việt", "t": "Hoàng Thị Vân"}, {"d": 5, "s": "S", "p": 1, "c": "3A2", "sub": "Oxford English (NN)", "t": "Grechelle Balaba Sol"}, {"d": 5, "s": "S", "p": 2, "c": "3A2", "sub": "Oxford English (NN)", "t": "Grechelle Balaba Sol"}, {"d": 5, "s": "S", "p": 3, "c": "3A2", "sub": "Tiếng Việt", "t": "Hoàng Thị Vân"}, {"d": 5, "s": "S", "p": 4, "c": "3A2", "sub": "Tiếng Việt", "t": "Hoàng Thị Vân"}, {"d": 5, "s": "C", "p": 1, "c": "3A2", "sub": "Supplementary English", "t": "Huỳnh Thị Thu Hồng"}, {"d": 5, "s": "C", "p": 2, "c": "3A2", "sub": "Supplementary English", "t": "Huỳnh Thị Thu Hồng"}, {"d": 5, "s": "C", "p": 3, "c": "3A2", "sub": "Toán", "t": "Hoàng Thị Vân"}, {"d": 5, "s": "C", "p": 4, "c": "3A2", "sub": "Toán", "t": "Hoàng Thị Vân"}, {"d": 6, "s": "S", "p": 1, "c": "3A2", "sub": "Tiếng Anh", "t": "Huỳnh Thị Thu Hồng"}, {"d": 6, "s": "S", "p": 2, "c": "3A2", "sub": "Tiếng Anh", "t": "Huỳnh Thị Thu Hồng"}, {"d": 6, "s": "S", "p": 3, "c": "3A2", "sub": "Tiếng Việt", "t": "Hoàng Thị Vân"}, {"d": 6, "s": "S", "p": 4, "c": "3A2", "sub": "Tiếng Việt", "t": "Hoàng Thị Vân"}, {"d": 6, "s": "C", "p": 1, "c": "3A2", "sub": "Tự nhiên và xã hội", "t": "Đỗ Thuỵ Hà My"}, {"d": 6, "s": "C", "p": 2, "c": "3A2", "sub": "Toán", "t": "Hoàng Thị Vân"}, {"d": 6, "s": "C", "p": 3, "c": "3A2", "sub": "Hoạt động trải nghiệm", "t": "Hoàng Thị Vân"}, {"d": 6, "s": "C", "p": 4, "c": "3A2", "sub": "Hoạt động trải nghiệm", "t": "Hoàng Thị Vân"}, {"d": 2, "s": "S", "p": 1, "c": "6A1", "sub": "HĐTN-HN", "t": "Nguyễn Thị Hoàn"}, {"d": 2, "s": "S", "p": 2, "c": "6A1", "sub": "Lịch sử và Địa lí_Lịch sử", "t": "Lương Ngọc Duyên"}, {"d": 2, "s": "S", "p": 3, "c": "6A1", "sub": "Âm nhạc", "t": "Nguyễn Thị Trinh Ngu"}, {"d": 2, "s": "S", "p": 4, "c": "6A1", "sub": "Oxford E", "t": "GVNN(QN)"}, {"d": 2, "s": "C", "p": 1, "c": "6A1", "sub": "Ngữ văn", "t": "Nguyễn Thị Hoàn"}, {"d": 2, "s": "C", "p": 2, "c": "6A1", "sub": "Ngữ văn", "t": "Nguyễn Thị Hoàn"}, {"d": 2, "s": "C", "p": 3, "c": "6A1", "sub": "Công nghệ", "t": "Lê Thị Thuỷ Trúc"}, {"d": 2, "s": "C", "p": 4, "c": "6A1", "sub": "Giáo dục công dân", "t": "Lương Duy Gia Hân"}, {"d": 3, "s": "S", "p": 1, "c": "6A1", "sub": "Toán", "t": "Trần T.Thanh Nhi"}, {"d": 3, "s": "S", "p": 2, "c": "6A1", "sub": "Toán", "t": "Trần T.Thanh Nhi"}, {"d": 3, "s": "S", "p": 3, "c": "6A1", "sub": "Oxford English (NN)", "t": "Gianluigi Mazzilli"}, {"d": 3, "s": "S", "p": 4, "c": "6A1", "sub": "Oxford English (NN)", "t": "Gianluigi Mazzilli"}, {"d": 3, "s": "C", "p": 1, "c": "6A1", "sub": "Ngữ văn", "t": "Nguyễn Thị Hoàn"}, {"d": 3, "s": "C", "p": 2, "c": "6A1", "sub": "Ngữ văn", "t": "Nguyễn Thị Hoàn"}, {"d": 3, "s": "C", "p": 3, "c": "6A1", "sub": "Tin học", "t": "Nguyễn A. Thu Uyên"}, {"d": 3, "s": "C", "p": 4, "c": "6A1", "sub": "Lịch sử và Địa lí_Lịch sử", "t": "Lương Ngọc Duyên"}, {"d": 4, "s": "S", "p": 1, "c": "6A1", "sub": "Khoa học tự nhiên", "t": "Lê Thị Thuỷ Trúc"}, {"d": 4, "s": "S", "p": 2, "c": "6A1", "sub": "Khoa học tự nhiên", "t": "Lê Thị Thuỷ Trúc"}, {"d": 4, "s": "S", "p": 3, "c": "6A1", "sub": "Tiếng Anh", "t": "Nguyễn Thị Trâm"}, {"d": 4, "s": "S", "p": 4, "c": "6A1", "sub": "Tiếng Anh", "t": "Nguyễn Thị Trâm"}, {"d": 4, "s": "C", "p": 1, "c": "6A1", "sub": "Toán", "t": "Trần T.Thanh Nhi"}, {"d": 4, "s": "C", "p": 2, "c": "6A1", "sub": "Toán", "t": "Trần T.Thanh Nhi"}, {"d": 4, "s": "C", "p": 3, "c": "6A1", "sub": "Coding", "t": "Huỳnh Thị Tiểu Linh"}, {"d": 4, "s": "C", "p": 4, "c": "6A1", "sub": "Coding", "t": "Huỳnh Thị Tiểu Linh"}, {"d": 5, "s": "S", "p": 1, "c": "6A1", "sub": "Giáo dục thể chất", "t": "Hà Nam Ninh"}, {"d": 5, "s": "S", "p": 2, "c": "6A1", "sub": "Giáo dục thể chất", "t": "Hà Nam Ninh"}, {"d": 5, "s": "S", "p": 3, "c": "6A1", "sub": "Khoa học tự nhiên", "t": "Lê Thị Thuỷ Trúc"}, {"d": 5, "s": "S", "p": 4, "c": "6A1", "sub": "Khoa học tự nhiên", "t": "Lê Thị Thuỷ Trúc"}, {"d": 5, "s": "C", "p": 1, "c": "6A1", "sub": "Supplementary English", "t": "Nguyễn Thị Trâm"}, {"d": 5, "s": "C", "p": 2, "c": "6A1", "sub": "Oxford English (VN)", "t": "Nguyễn Thị Trâm"}, {"d": 5, "s": "C", "p": 3, "c": "6A1", "sub": "Toán", "t": "Trần T.Thanh Nhi"}, {"d": 5, "s": "C", "p": 4, "c": "6A1", "sub": "Toán", "t": "Trần T.Thanh Nhi"}, {"d": 6, "s": "S", "p": 1, "c": "6A1", "sub": "Tiếng Anh", "t": "Nguyễn Thị Trâm"}, {"d": 6, "s": "S", "p": 2, "c": "6A1", "sub": "Lịch sử và Địa lý_ Địa lí", "t": "Lương Ngọc Duyên"}, {"d": 6, "s": "S", "p": 3, "c": "6A1", "sub": "Âm nhạc", "t": "Nguyễn Thị Trinh Ngu"}, {"d": 6, "s": "S", "p": 4, "c": "6A1", "sub": "Ngữ văn", "t": "Nguyễn Thị Hoàn"}, {"d": 6, "s": "C", "p": 1, "c": "6A1", "sub": "Oxford English (NN)", "t": "Gianluigi Mazzilli"}, {"d": 6, "s": "C", "p": 2, "c": "6A1", "sub": "Oxford English (NN)", "t": "Gianluigi Mazzilli"}, {"d": 6, "s": "C", "p": 3, "c": "6A1", "sub": "HĐTN-HN(H)", "t": "Lương Duy Gia Hân"}, {"d": 6, "s": "C", "p": 4, "c": "6A1", "sub": "HĐTN-HN", "t": "Nguyễn Thị Hoàn"}, {"d": 2, "s": "S", "p": 1, "c": "6A2", "sub": "HĐTN-HN", "t": "Nguyễn Anh Thoa"}, {"d": 2, "s": "S", "p": 2, "c": "6A2", "sub": "Âm nhạc", "t": "Nguyễn Thị Trinh Ngu"}, {"d": 2, "s": "S", "p": 3, "c": "6A2", "sub": "Oxford E", "t": "GVNN(QN)"}, {"d": 2, "s": "S", "p": 4, "c": "6A2", "sub": "Lịch sử và Địa lí_Lịch sử", "t": "Lương Ngọc Duyên"}, {"d": 2, "s": "C", "p": 1, "c": "6A2", "sub": "Khoa học tự nhiên", "t": "Nguyễn Anh Thoa"}, {"d": 2, "s": "C", "p": 2, "c": "6A2", "sub": "Khoa học tự nhiên", "t": "Nguyễn Anh Thoa"}, {"d": 2, "s": "C", "p": 3, "c": "6A2", "sub": "Ngữ văn", "t": "Nguyễn Thị Hoàn"}, {"d": 2, "s": "C", "p": 4, "c": "6A2", "sub": "Ngữ văn", "t": "Nguyễn Thị Hoàn"}, {"d": 3, "s": "S", "p": 1, "c": "6A2", "sub": "Oxford English (NN)", "t": "Gianluigi Mazzilli"}, {"d": 3, "s": "S", "p": 2, "c": "6A2", "sub": "Oxford English (NN)", "t": "Gianluigi Mazzilli"}, {"d": 3, "s": "S", "p": 3, "c": "6A2", "sub": "Toán", "t": "Nguyễn Thị Bảo Khanh"}, {"d": 3, "s": "S", "p": 4, "c": "6A2", "sub": "Toán", "t": "Nguyễn Thị Bảo Khanh"}, {"d": 3, "s": "C", "p": 1, "c": "6A2", "sub": "Tiếng Anh", "t": "Nguyễn T. Mỹ Duyên"}, {"d": 3, "s": "C", "p": 2, "c": "6A2", "sub": "Supplementary English", "t": "Nguyễn T. Mỹ Duyên"}, {"d": 3, "s": "C", "p": 3, "c": "6A2", "sub": "Lịch sử và Địa lý_ Địa lí", "t": "Dương T. Thu Nhung"}, {"d": 3, "s": "C", "p": 4, "c": "6A2", "sub": "Công nghệ", "t": "Lê Thị Thuỷ Trúc"}, {"d": 4, "s": "S", "p": 1, "c": "6A2", "sub": "Giáo dục thể chất", "t": "Hà Nam Ninh"}, {"d": 4, "s": "S", "p": 2, "c": "6A2", "sub": "Giáo dục thể chất", "t": "Hà Nam Ninh"}, {"d": 4, "s": "S", "p": 3, "c": "6A2", "sub": "Tiếng Anh", "t": "Nguyễn T. Mỹ Duyên"}, {"d": 4, "s": "S", "p": 4, "c": "6A2", "sub": "Tiếng Anh", "t": "Nguyễn T. Mỹ Duyên"}, {"d": 4, "s": "C", "p": 1, "c": "6A2", "sub": "Toán", "t": "Nguyễn Thị Bảo Khanh"}, {"d": 4, "s": "C", "p": 2, "c": "6A2", "sub": "Toán", "t": "Nguyễn Thị Bảo Khanh"}, {"d": 4, "s": "C", "p": 3, "c": "6A2", "sub": "Oxford English (NN)", "t": "Gianluigi Mazzilli"}, {"d": 4, "s": "C", "p": 4, "c": "6A2", "sub": "Oxford English (NN)", "t": "Gianluigi Mazzilli"}, {"d": 5, "s": "S", "p": 1, "c": "6A2", "sub": "Ngữ văn", "t": "Nguyễn Thị Hoàn"}, {"d": 5, "s": "S", "p": 2, "c": "6A2", "sub": "Ngữ văn", "t": "Nguyễn Thị Hoàn"}, {"d": 5, "s": "S", "p": 3, "c": "6A2", "sub": "Coding", "t": "Huỳnh Thị Tiểu Linh"}, {"d": 5, "s": "S", "p": 4, "c": "6A2", "sub": "Coding", "t": "Huỳnh Thị Tiểu Linh"}, {"d": 5, "s": "C", "p": 1, "c": "6A2", "sub": "Toán", "t": "Nguyễn Thị Bảo Khanh"}, {"d": 5, "s": "C", "p": 2, "c": "6A2", "sub": "Toán", "t": "Nguyễn Thị Bảo Khanh"}, {"d": 5, "s": "C", "p": 3, "c": "6A2", "sub": "Giáo dục công dân", "t": "Lương Duy Gia Hân"}, {"d": 5, "s": "C", "p": 4, "c": "6A2", "sub": "Tin học", "t": "Nguyễn A. Thu Uyên"}, {"d": 6, "s": "S", "p": 1, "c": "6A2", "sub": "Oxford English (VN)", "t": "Nguyễn T. Mỹ Duyên"}, {"d": 6, "s": "S", "p": 2, "c": "6A2", "sub": "Ngữ văn", "t": "Nguyễn Thị Hoàn"}, {"d": 6, "s": "S", "p": 3, "c": "6A2", "sub": "Lịch sử và Địa lí_Lịch sử", "t": "Lương Ngọc Duyên"}, {"d": 6, "s": "S", "p": 4, "c": "6A2", "sub": "Âm nhạc", "t": "Nguyễn Thị Trinh Ngu"}, {"d": 6, "s": "C", "p": 1, "c": "6A2", "sub": "Khoa học tự nhiên", "t": "Nguyễn Anh Thoa"}, {"d": 6, "s": "C", "p": 2, "c": "6A2", "sub": "Khoa học tự nhiên", "t": "Nguyễn Anh Thoa"}, {"d": 6, "s": "C", "p": 3, "c": "6A2", "sub": "HĐTN-HN", "t": "Nguyễn Anh Thoa"}, {"d": 6, "s": "C", "p": 4, "c": "6A2", "sub": "HĐTN-HN", "t": "Nguyễn Anh Thoa"}, {"d": 2, "s": "S", "p": 1, "c": "7A1", "sub": "HĐTN-HN", "t": "Nguyễn A. Thu Uyên"}, {"d": 2, "s": "S", "p": 2, "c": "7A1", "sub": "Giáo dục thể chất", "t": "Nguyễn Văn Bình"}, {"d": 2, "s": "S", "p": 3, "c": "7A1", "sub": "Giáo dục thể chất", "t": "Nguyễn Văn Bình"}, {"d": 2, "s": "S", "p": 4, "c": "7A1", "sub": "Âm nhạc", "t": "Nguyễn Thị Trinh Ngu"}, {"d": 2, "s": "C", "p": 1, "c": "7A1", "sub": "Tiếng Anh", "t": "Nguyễn Đ. Lộc Anh"}, {"d": 2, "s": "C", "p": 2, "c": "7A1", "sub": "Oxford English (VN)", "t": "Nguyễn Đ. Lộc Anh"}, {"d": 2, "s": "C", "p": 3, "c": "7A1", "sub": "Ngữ văn", "t": "Tưởng Tài Diệu Thư"}, {"d": 2, "s": "C", "p": 4, "c": "7A1", "sub": "Ngữ văn", "t": "Tưởng Tài Diệu Thư"}, {"d": 3, "s": "S", "p": 1, "c": "7A1", "sub": "Oxford English (NN)", "t": "Grechelle Balaba Sol"}, {"d": 3, "s": "S", "p": 2, "c": "7A1", "sub": "Oxford English (NN)", "t": "Grechelle Balaba Sol"}, {"d": 3, "s": "S", "p": 3, "c": "7A1", "sub": "Khoa học tự nhiên", "t": "Nguyễn Anh Thoa"}, {"d": 3, "s": "S", "p": 4, "c": "7A1", "sub": "Khoa học tự nhiên", "t": "Nguyễn Anh Thoa"}, {"d": 3, "s": "C", "p": 1, "c": "7A1", "sub": "Lịch sử và Địa lí_Lịch sử", "t": "Lương Ngọc Duyên"}, {"d": 3, "s": "C", "p": 2, "c": "7A1", "sub": "Supplementary English", "t": "Nguyễn Đ. Lộc Anh"}, {"d": 3, "s": "C", "p": 3, "c": "7A1", "sub": "Toán", "t": "Nguyễn Đào Như Ngọc"}, {"d": 3, "s": "C", "p": 4, "c": "7A1", "sub": "Toán", "t": "Nguyễn Đào Như Ngọc"}, {"d": 4, "s": "S", "p": 1, "c": "7A1", "sub": "Giáo dục công dân", "t": "Lương Duy Gia Hân"}, {"d": 4, "s": "S", "p": 2, "c": "7A1", "sub": "Lịch sử và Địa lý_ Địa lí", "t": "Dương T. Thu Nhung"}, {"d": 4, "s": "S", "p": 3, "c": "7A1", "sub": "Tiếng Anh", "t": "Nguyễn Đ. Lộc Anh"}, {"d": 4, "s": "S", "p": 4, "c": "7A1", "sub": "Tiếng Anh", "t": "Nguyễn Đ. Lộc Anh"}, {"d": 4, "s": "C", "p": 1, "c": "7A1", "sub": "Tin học", "t": "Nguyễn A. Thu Uyên"}, {"d": 4, "s": "C", "p": 2, "c": "7A1", "sub": "Coding", "t": "Ngô Thị Huyền Ngân"}, {"d": 4, "s": "C", "p": 3, "c": "7A1", "sub": "Coding", "t": "Ngô Thị Huyền Ngân"}, {"d": 4, "s": "C", "p": 4, "c": "7A1", "sub": "Công nghệ", "t": "Trần T.Trúc Quỳnh"}, {"d": 5, "s": "S", "p": 1, "c": "7A1", "sub": "Âm nhạc", "t": "Nguyễn Thị Trinh Ngu"}, {"d": 5, "s": "S", "p": 2, "c": "7A1", "sub": "Ngữ văn", "t": "Tưởng Tài Diệu Thư"}, {"d": 5, "s": "S", "p": 3, "c": "7A1", "sub": "Khoa học tự nhiên", "t": "Nguyễn Anh Thoa"}, {"d": 5, "s": "S", "p": 4, "c": "7A1", "sub": "Khoa học tự nhiên", "t": "Nguyễn Anh Thoa"}, {"d": 5, "s": "C", "p": 1, "c": "7A1", "sub": "Oxford English (NN)", "t": "Grechelle Balaba Sol"}, {"d": 5, "s": "C", "p": 2, "c": "7A1", "sub": "Oxford English (NN)", "t": "Grechelle Balaba Sol"}, {"d": 5, "s": "C", "p": 3, "c": "7A1", "sub": "Toán", "t": "Nguyễn Đào Như Ngọc"}, {"d": 5, "s": "C", "p": 4, "c": "7A1", "sub": "Toán", "t": "Nguyễn Đào Như Ngọc"}, {"d": 6, "s": "S", "p": 1, "c": "7A1", "sub": "Toán", "t": "Nguyễn Đào Như Ngọc"}, {"d": 6, "s": "S", "p": 2, "c": "7A1", "sub": "Toán", "t": "Nguyễn Đào Như Ngọc"}, {"d": 6, "s": "S", "p": 3, "c": "7A1", "sub": "Oxford English (NN)", "t": "Grechelle Balaba Sol"}, {"d": 6, "s": "S", "p": 4, "c": "7A1", "sub": "Lịch sử và Địa lý_ Địa lí", "t": "Dương T. Thu Nhung"}, {"d": 6, "s": "C", "p": 1, "c": "7A1", "sub": "Ngữ văn", "t": "Tưởng Tài Diệu Thư"}, {"d": 6, "s": "C", "p": 2, "c": "7A1", "sub": "Ngữ văn", "t": "Tưởng Tài Diệu Thư"}, {"d": 6, "s": "C", "p": 3, "c": "7A1", "sub": "HĐTN-HN", "t": "Nguyễn A. Thu Uyên"}, {"d": 6, "s": "C", "p": 4, "c": "7A1", "sub": "HĐTN-HN", "t": "Nguyễn A. Thu Uyên"}, {"d": 2, "s": "S", "p": 1, "c": "7A2", "sub": "HĐTN-HN", "t": "Nguyễn Trà Mi"}, {"d": 2, "s": "S", "p": 2, "c": "7A2", "sub": "Oxford English (NN)", "t": "Grechelle Balaba Sol"}, {"d": 2, "s": "S", "p": 3, "c": "7A2", "sub": "Lịch sử và Địa lý_ Địa lí", "t": "Lương Ngọc Duyên"}, {"d": 2, "s": "S", "p": 4, "c": "7A2", "sub": "Tin học", "t": "Nguyễn A. Thu Uyên"}, {"d": 2, "s": "C", "p": 1, "c": "7A2", "sub": "Giáo dục thể chất", "t": "Nguyễn Văn Bình"}, {"d": 2, "s": "C", "p": 2, "c": "7A2", "sub": "Giáo dục thể chất", "t": "Nguyễn Văn Bình"}, {"d": 2, "s": "C", "p": 3, "c": "7A2", "sub": "Tiếng Anh", "t": "Nguyễn Trà Mi"}, {"d": 2, "s": "C", "p": 4, "c": "7A2", "sub": "Tiếng Anh", "t": "Nguyễn Trà Mi"}, {"d": 3, "s": "S", "p": 1, "c": "7A2", "sub": "Oxford E", "t": "GVNN(QN)"}, {"d": 3, "s": "S", "p": 2, "c": "7A2", "sub": "Oxford E", "t": "GVNN(QN)"}, {"d": 3, "s": "S", "p": 3, "c": "7A2", "sub": "Ngữ văn", "t": "Tưởng Tài Diệu Thư"}, {"d": 3, "s": "S", "p": 4, "c": "7A2", "sub": "Ngữ văn", "t": "Tưởng Tài Diệu Thư"}, {"d": 3, "s": "C", "p": 1, "c": "7A2", "sub": "Tiếng Anh", "t": "Nguyễn Trà Mi"}, {"d": 3, "s": "C", "p": 2, "c": "7A2", "sub": "Lịch sử và Địa lí_Lịch sử", "t": "Lương Ngọc Duyên"}, {"d": 3, "s": "C", "p": 3, "c": "7A2", "sub": "Toán", "t": "Nguyễn Thị Bảo Khanh"}, {"d": 3, "s": "C", "p": 4, "c": "7A2", "sub": "Toán", "t": "Nguyễn Thị Bảo Khanh"}, {"d": 4, "s": "S", "p": 1, "c": "7A2", "sub": "Toán", "t": "Nguyễn Thị Bảo Khanh"}, {"d": 4, "s": "S", "p": 2, "c": "7A2", "sub": "Toán", "t": "Nguyễn Thị Bảo Khanh"}, {"d": 4, "s": "S", "p": 3, "c": "7A2", "sub": "Coding", "t": "Ngô Thị Huyền Ngân"}, {"d": 4, "s": "S", "p": 4, "c": "7A2", "sub": "Coding", "t": "Ngô Thị Huyền Ngân"}, {"d": 4, "s": "C", "p": 1, "c": "7A2", "sub": "Ngữ văn", "t": "Tưởng Tài Diệu Thư"}, {"d": 4, "s": "C", "p": 2, "c": "7A2", "sub": "Ngữ văn", "t": "Tưởng Tài Diệu Thư"}, {"d": 4, "s": "C", "p": 3, "c": "7A2", "sub": "Oxford English (NN)", "t": "Grechelle Balaba Sol"}, {"d": 4, "s": "C", "p": 4, "c": "7A2", "sub": "Oxford English (NN)", "t": "Grechelle Balaba Sol"}, {"d": 5, "s": "S", "p": 1, "c": "7A2", "sub": "Oxford English (VN)", "t": "Nguyễn Trà Mi"}, {"d": 5, "s": "S", "p": 2, "c": "7A2", "sub": "Supplementary English", "t": "Nguyễn Trà Mi"}, {"d": 5, "s": "S", "p": 3, "c": "7A2", "sub": "Âm nhạc", "t": "Nguyễn Thị Trinh Ngu"}, {"d": 5, "s": "S", "p": 4, "c": "7A2", "sub": "Ngữ văn", "t": "Tưởng Tài Diệu Thư"}, {"d": 5, "s": "C", "p": 1, "c": "7A2", "sub": "Khoa học tự nhiên", "t": "Nguyễn Anh Thoa"}, {"d": 5, "s": "C", "p": 2, "c": "7A2", "sub": "Khoa học tự nhiên", "t": "Nguyễn Anh Thoa"}, {"d": 5, "s": "C", "p": 3, "c": "7A2", "sub": "Toán", "t": "Nguyễn Thị Bảo Khanh"}, {"d": 5, "s": "C", "p": 4, "c": "7A2", "sub": "Toán", "t": "Nguyễn Thị Bảo Khanh"}, {"d": 6, "s": "S", "p": 1, "c": "7A2", "sub": "Âm nhạc", "t": "Nguyễn Thị Trinh Ngu"}, {"d": 6, "s": "S", "p": 2, "c": "7A2", "sub": "Khoa học tự nhiên", "t": "Nguyễn Anh Thoa"}, {"d": 6, "s": "S", "p": 3, "c": "7A2", "sub": "Khoa học tự nhiên", "t": "Nguyễn Anh Thoa"}, {"d": 6, "s": "S", "p": 4, "c": "7A2", "sub": "Lịch sử và Địa lý_ Địa lí", "t": "Lương Ngọc Duyên"}, {"d": 6, "s": "C", "p": 1, "c": "7A2", "sub": "Giáo dục công dân", "t": "Lương Duy Gia Hân"}, {"d": 6, "s": "C", "p": 2, "c": "7A2", "sub": "Công nghệ", "t": "Trần T.Trúc Quỳnh"}, {"d": 6, "s": "C", "p": 3, "c": "7A2", "sub": "HĐTN-HN", "t": "Nguyễn Trà Mi"}, {"d": 6, "s": "C", "p": 4, "c": "7A2", "sub": "HĐTN-HN", "t": "Nguyễn Trà Mi"}, {"d": 2, "s": "S", "p": 1, "c": "7A3", "sub": "HĐTN-HN", "t": "Bùi Thanh Tâm"}, {"d": 2, "s": "S", "p": 2, "c": "7A3", "sub": "Oxford E", "t": "GVNN(QN)"}, {"d": 2, "s": "S", "p": 3, "c": "7A3", "sub": "Khoa học tự nhiên", "t": "Lê Thị Thuỷ Trúc"}, {"d": 2, "s": "S", "p": 4, "c": "7A3", "sub": "Khoa học tự nhiên", "t": "Lê Thị Thuỷ Trúc"}, {"d": 2, "s": "C", "p": 1, "c": "7A3", "sub": "Toán", "t": "Nguyễn Đào Như Ngọc"}, {"d": 2, "s": "C", "p": 2, "c": "7A3", "sub": "Toán", "t": "Nguyễn Đào Như Ngọc"}, {"d": 2, "s": "C", "p": 3, "c": "7A3", "sub": "Giáo dục thể chất", "t": "Nguyễn Văn Bình"}, {"d": 2, "s": "C", "p": 4, "c": "7A3", "sub": "Giáo dục thể chất", "t": "Nguyễn Văn Bình"}, {"d": 3, "s": "S", "p": 1, "c": "7A3", "sub": "Toán", "t": "Nguyễn Đào Như Ngọc"}, {"d": 3, "s": "S", "p": 2, "c": "7A3", "sub": "Toán", "t": "Nguyễn Đào Như Ngọc"}, {"d": 3, "s": "S", "p": 3, "c": "7A3", "sub": "Công nghệ", "t": "Trần T.Trúc Quỳnh"}, {"d": 3, "s": "S", "p": 4, "c": "7A3", "sub": "Ngữ văn", "t": "Nguyễn Thị Hoàn"}, {"d": 3, "s": "C", "p": 1, "c": "7A3", "sub": "Lịch sử và Địa lý_ Địa lí", "t": "Dương T. Thu Nhung"}, {"d": 3, "s": "C", "p": 2, "c": "7A3", "sub": "Tin học", "t": "Nguyễn A. Thu Uyên"}, {"d": 3, "s": "C", "p": 3, "c": "7A3", "sub": "Oxford English (NN)", "t": "Gianluigi Mazzilli"}, {"d": 3, "s": "C", "p": 4, "c": "7A3", "sub": "Oxford English (NN)", "t": "Gianluigi Mazzilli"}, {"d": 4, "s": "S", "p": 1, "c": "7A3", "sub": "Tiếng Anh", "t": "Huỳnh Thị Thu Hồng"}, {"d": 4, "s": "S", "p": 2, "c": "7A3", "sub": "Tiếng Anh", "t": "Huỳnh Thị Thu Hồng"}, {"d": 4, "s": "S", "p": 3, "c": "7A3", "sub": "Coding", "t": "Bùi Thanh Tâm"}, {"d": 4, "s": "S", "p": 4, "c": "7A3", "sub": "Coding", "t": "Bùi Thanh Tâm"}, {"d": 4, "s": "C", "p": 1, "c": "7A3", "sub": "Giáo dục công dân", "t": "Lương Duy Gia Hân"}, {"d": 4, "s": "C", "p": 2, "c": "7A3", "sub": "Lịch sử và Địa lí_Lịch sử", "t": "Cao V. Thế"}, {"d": 4, "s": "C", "p": 3, "c": "7A3", "sub": "Toán", "t": "Nguyễn Đào Như Ngọc"}, {"d": 4, "s": "C", "p": 4, "c": "7A3", "sub": "Toán", "t": "Nguyễn Đào Như Ngọc"}, {"d": 5, "s": "S", "p": 1, "c": "7A3", "sub": "HĐTN-HN", "t": "Bùi Thanh Tâm"}, {"d": 5, "s": "S", "p": 2, "c": "7A3", "sub": "Âm nhạc", "t": "Nguyễn Thị Trinh Ngu"}, {"d": 5, "s": "S", "p": 3, "c": "7A3", "sub": "Oxford English (NN)", "t": "Gianluigi Mazzilli"}, {"d": 5, "s": "S", "p": 4, "c": "7A3", "sub": "Oxford English (NN)", "t": "Gianluigi Mazzilli"}, {"d": 5, "s": "C", "p": 1, "c": "7A3", "sub": "Ngữ văn", "t": "Nguyễn Thị Hoàn"}, {"d": 5, "s": "C", "p": 2, "c": "7A3", "sub": "Ngữ văn", "t": "Nguyễn Thị Hoàn"}, {"d": 5, "s": "C", "p": 3, "c": "7A3", "sub": "Khoa học tự nhiên", "t": "Lê Thị Thuỷ Trúc"}, {"d": 5, "s": "C", "p": 4, "c": "7A3", "sub": "Khoa học tự nhiên", "t": "Lê Thị Thuỷ Trúc"}, {"d": 6, "s": "S", "p": 1, "c": "7A3", "sub": "Lịch sử và Địa lý_ Địa lí", "t": "Dương T. Thu Nhung"}, {"d": 6, "s": "S", "p": 2, "c": "7A3", "sub": "Âm nhạc", "t": "Nguyễn Thị Trinh Ngu"}, {"d": 6, "s": "S", "p": 3, "c": "7A3", "sub": "Tiếng Anh", "t": "Huỳnh Thị Thu Hồng"}, {"d": 6, "s": "S", "p": 4, "c": "7A3", "sub": "Oxford English (VN)", "t": "Huỳnh Thị Thu Hồng"}, {"d": 6, "s": "C", "p": 1, "c": "7A3", "sub": "Ngữ văn", "t": "Nguyễn Thị Hoàn"}, {"d": 6, "s": "C", "p": 2, "c": "7A3", "sub": "Ngữ văn", "t": "Nguyễn Thị Hoàn"}, {"d": 6, "s": "C", "p": 3, "c": "7A3", "sub": "Supplementary English", "t": "Huỳnh Thị Thu Hồng"}, {"d": 6, "s": "C", "p": 4, "c": "7A3", "sub": "HĐTN-HN", "t": "Bùi Thanh Tâm"}, {"d": 2, "s": "S", "p": 1, "c": "8A1", "sub": "HĐTN-HN", "t": "Nguyễn Đ. Lộc Anh"}, {"d": 2, "s": "S", "p": 2, "c": "8A1", "sub": "Lịch sử và Địa lý_ Địa lí", "t": "Dương T. Thu Nhung"}, {"d": 2, "s": "S", "p": 3, "c": "8A1", "sub": "Mĩ thuật", "t": "Đinh Thị Thảo"}, {"d": 2, "s": "S", "p": 4, "c": "8A1", "sub": "Coding", "t": "Huỳnh Thị Tiểu Linh"}, {"d": 2, "s": "C", "p": 1, "c": "8A1", "sub": "Khoa học tự nhiên", "t": "Trần T.Trúc Quỳnh"}, {"d": 2, "s": "C", "p": 2, "c": "8A1", "sub": "Khoa học tự nhiên", "t": "Trần T.Trúc Quỳnh"}, {"d": 2, "s": "C", "p": 3, "c": "8A1", "sub": "Oxford English (NN)", "t": "Grechelle Balaba Sol"}, {"d": 2, "s": "C", "p": 4, "c": "8A1", "sub": "Oxford English (NN)", "t": "Grechelle Balaba Sol"}, {"d": 3, "s": "S", "p": 1, "c": "8A1", "sub": "Ngữ văn", "t": "Nguyễn Thị Hoàn"}, {"d": 3, "s": "S", "p": 2, "c": "8A1", "sub": "Ngữ văn", "t": "Nguyễn Thị Hoàn"}, {"d": 3, "s": "S", "p": 3, "c": "8A1", "sub": "Oxford English (NN)", "t": "Grechelle Balaba Sol"}, {"d": 3, "s": "S", "p": 4, "c": "8A1", "sub": "Oxford English (NN)", "t": "Grechelle Balaba Sol"}, {"d": 3, "s": "C", "p": 1, "c": "8A1", "sub": "Tiếng Anh", "t": "Nguyễn Đ. Lộc Anh"}, {"d": 3, "s": "C", "p": 2, "c": "8A1", "sub": "Công nghệ", "t": "Nguyễn Anh Thoa"}, {"d": 3, "s": "C", "p": 3, "c": "8A1", "sub": "Lịch sử và Địa lí_Lịch sử", "t": "Cao V. Thế"}, {"d": 3, "s": "C", "p": 4, "c": "8A1", "sub": "Tin học", "t": "Nguyễn A. Thu Uyên"}, {"d": 4, "s": "S", "p": 1, "c": "8A1", "sub": "Khoa học tự nhiên", "t": "Trần T.Trúc Quỳnh"}, {"d": 4, "s": "S", "p": 2, "c": "8A1", "sub": "Khoa học tự nhiên", "t": "Trần T.Trúc Quỳnh"}, {"d": 4, "s": "S", "p": 3, "c": "8A1", "sub": "Toán", "t": "Nguyễn Thị Bảo Khanh"}, {"d": 4, "s": "S", "p": 4, "c": "8A1", "sub": "Toán", "t": "Nguyễn Thị Bảo Khanh"}, {"d": 4, "s": "C", "p": 1, "c": "8A1", "sub": "Robotics", "t": "Ngô Thị Huyền Ngân"}, {"d": 4, "s": "C", "p": 2, "c": "8A1", "sub": "Ngữ văn", "t": "Nguyễn Thị Hoàn"}, {"d": 4, "s": "C", "p": 3, "c": "8A1", "sub": "Tiếng Anh", "t": "Nguyễn Đ. Lộc Anh"}, {"d": 4, "s": "C", "p": 4, "c": "8A1", "sub": "Tiếng Anh", "t": "Nguyễn Đ. Lộc Anh"}, {"d": 5, "s": "S", "p": 1, "c": "8A1", "sub": "Toán", "t": "Nguyễn Thị Bảo Khanh"}, {"d": 5, "s": "S", "p": 2, "c": "8A1", "sub": "Toán", "t": "Nguyễn Thị Bảo Khanh"}, {"d": 5, "s": "S", "p": 3, "c": "8A1", "sub": "Giáo dục công dân", "t": "Lương Duy Gia Hân"}, {"d": 5, "s": "S", "p": 4, "c": "8A1", "sub": "Oxford English (NN)", "t": "Grechelle Balaba Sol"}, {"d": 5, "s": "C", "p": 1, "c": "8A1", "sub": "Âm nhạc", "t": "Hoàng Quốc Việt"}, {"d": 5, "s": "C", "p": 2, "c": "8A1", "sub": "Lịch sử và Địa lí_Lịch sử", "t": "Cao V. Thế"}, {"d": 5, "s": "C", "p": 3, "c": "8A1", "sub": "Ngữ văn", "t": "Nguyễn Thị Hoàn"}, {"d": 5, "s": "C", "p": 4, "c": "8A1", "sub": "Ngữ văn", "t": "Nguyễn Thị Hoàn"}, {"d": 6, "s": "S", "p": 1, "c": "8A1", "sub": "Oxford English (VN)", "t": "Nguyễn Đ. Lộc Anh"}, {"d": 6, "s": "S", "p": 2, "c": "8A1", "sub": "Supplementary English", "t": "Nguyễn Đ. Lộc Anh"}, {"d": 6, "s": "S", "p": 3, "c": "8A1", "sub": "Toán", "t": "Nguyễn Thị Bảo Khanh"}, {"d": 6, "s": "S", "p": 4, "c": "8A1", "sub": "Toán", "t": "Nguyễn Thị Bảo Khanh"}, {"d": 6, "s": "C", "p": 1, "c": "8A1", "sub": "Giáo dục thể chất", "t": "Hà Nam Ninh"}, {"d": 6, "s": "C", "p": 2, "c": "8A1", "sub": "Giáo dục thể chất", "t": "Hà Nam Ninh"}, {"d": 6, "s": "C", "p": 3, "c": "8A1", "sub": "HĐTN-HN", "t": "Nguyễn Đ. Lộc Anh"}, {"d": 6, "s": "C", "p": 4, "c": "8A1", "sub": "HĐTN-HN", "t": "Nguyễn Đ. Lộc Anh"}, {"d": 2, "s": "S", "p": 1, "c": "8A2", "sub": "HĐTN-HN", "t": "Dương T. Thu Nhung"}, {"d": 2, "s": "S", "p": 2, "c": "8A2", "sub": "Tiếng Anh", "t": "Nguyễn Thị Trâm"}, {"d": 2, "s": "S", "p": 3, "c": "8A2", "sub": "Robotics", "t": "Ngô Thị Huyền Ngân"}, {"d": 2, "s": "S", "p": 4, "c": "8A2", "sub": "Mĩ thuật", "t": "Đinh Thị Thảo"}, {"d": 2, "s": "C", "p": 1, "c": "8A2", "sub": "Coding", "t": "Huỳnh Thị Tiểu Linh"}, {"d": 2, "s": "C", "p": 2, "c": "8A2", "sub": "Oxford English (NN)", "t": "Grechelle Balaba Sol"}, {"d": 2, "s": "C", "p": 3, "c": "8A2", "sub": "Toán", "t": "Nguyễn Đào Như Ngọc"}, {"d": 2, "s": "C", "p": 4, "c": "8A2", "sub": "Toán", "t": "Nguyễn Đào Như Ngọc"}, {"d": 3, "s": "S", "p": 1, "c": "8A2", "sub": "Khoa học tự nhiên", "t": "Trần T.Trúc Quỳnh"}, {"d": 3, "s": "S", "p": 2, "c": "8A2", "sub": "Khoa học tự nhiên", "t": "Trần T.Trúc Quỳnh"}, {"d": 3, "s": "S", "p": 3, "c": "8A2", "sub": "Oxford E", "t": "GVNN(QN)"}, {"d": 3, "s": "S", "p": 4, "c": "8A2", "sub": "Oxford E", "t": "GVNN(QN)"}, {"d": 3, "s": "C", "p": 1, "c": "8A2", "sub": "Ngữ văn", "t": "Tưởng Tài Diệu Thư"}, {"d": 3, "s": "C", "p": 2, "c": "8A2", "sub": "Ngữ văn", "t": "Tưởng Tài Diệu Thư"}, {"d": 3, "s": "C", "p": 3, "c": "8A2", "sub": "Lịch sử và Địa lí_Lịch sử", "t": "Lương Ngọc Duyên"}, {"d": 3, "s": "C", "p": 4, "c": "8A2", "sub": "Công nghệ", "t": "Nguyễn Anh Thoa"}, {"d": 4, "s": "S", "p": 1, "c": "8A2", "sub": "Toán", "t": "Nguyễn Đào Như Ngọc"}, {"d": 4, "s": "S", "p": 2, "c": "8A2", "sub": "Toán", "t": "Nguyễn Đào Như Ngọc"}, {"d": 4, "s": "S", "p": 3, "c": "8A2", "sub": "Giáo dục thể chất", "t": "Hà Nam Ninh"}, {"d": 4, "s": "S", "p": 4, "c": "8A2", "sub": "Giáo dục thể chất", "t": "Hà Nam Ninh"}, {"d": 4, "s": "C", "p": 1, "c": "8A2", "sub": "Supplementary English", "t": "Nguyễn Thị Trâm"}, {"d": 4, "s": "C", "p": 2, "c": "8A2", "sub": "Oxford English (VN)", "t": "Nguyễn Thị Trâm"}, {"d": 4, "s": "C", "p": 3, "c": "8A2", "sub": "Ngữ văn", "t": "Tưởng Tài Diệu Thư"}, {"d": 4, "s": "C", "p": 4, "c": "8A2", "sub": "Ngữ văn", "t": "Tưởng Tài Diệu Thư"}, {"d": 5, "s": "S", "p": 1, "c": "8A2", "sub": "Giáo dục công dân", "t": "Lương Duy Gia Hân"}, {"d": 5, "s": "S", "p": 2, "c": "8A2", "sub": "Tiếng Anh", "t": "Nguyễn Thị Trâm"}, {"d": 5, "s": "S", "p": 3, "c": "8A2", "sub": "Tiếng Anh", "t": "Nguyễn Thị Trâm"}, {"d": 5, "s": "S", "p": 4, "c": "8A2", "sub": "Âm nhạc", "t": "Hoàng Quốc Việt"}, {"d": 5, "s": "C", "p": 1, "c": "8A2", "sub": "Lịch sử và Địa lý_ Địa lí", "t": "Dương T. Thu Nhung"}, {"d": 5, "s": "C", "p": 2, "c": "8A2", "sub": "Ngữ văn", "t": "Tưởng Tài Diệu Thư"}, {"d": 5, "s": "C", "p": 3, "c": "8A2", "sub": "Khoa học tự nhiên", "t": "Trần T.Trúc Quỳnh"}, {"d": 5, "s": "C", "p": 4, "c": "8A2", "sub": "Khoa học tự nhiên", "t": "Trần T.Trúc Quỳnh"}, {"d": 6, "s": "S", "p": 1, "c": "8A2", "sub": "Lịch sử và Địa lí_Lịch sử", "t": "Lương Ngọc Duyên"}, {"d": 6, "s": "S", "p": 2, "c": "8A2", "sub": "Tin học", "t": "Nguyễn A. Thu Uyên"}, {"d": 6, "s": "S", "p": 3, "c": "8A2", "sub": "Toán", "t": "Nguyễn Đào Như Ngọc"}, {"d": 6, "s": "S", "p": 4, "c": "8A2", "sub": "Toán", "t": "Nguyễn Đào Như Ngọc"}, {"d": 6, "s": "C", "p": 1, "c": "8A2", "sub": "Oxford English (NN)", "t": "Grechelle Balaba Sol"}, {"d": 6, "s": "C", "p": 2, "c": "8A2", "sub": "Oxford English (NN)", "t": "Grechelle Balaba Sol"}, {"d": 6, "s": "C", "p": 3, "c": "8A2", "sub": "HĐTN-HN", "t": "Dương T. Thu Nhung"}, {"d": 6, "s": "C", "p": 4, "c": "8A2", "sub": "HĐTN-HN", "t": "Dương T. Thu Nhung"}, {"d": 3, "s": "C", "p": 3, "c": "10A1_ELE", "sub": "Oxford English (NN)", "t": "Grechelle Balaba Sol"}, {"d": 3, "s": "C", "p": 4, "c": "10A1_ELE", "sub": "Oxford English (NN)", "t": "Grechelle Balaba Sol"}, {"d": 5, "s": "C", "p": 3, "c": "10A1_ELE", "sub": "Oxford English (VN)", "t": "Nguyễn Đ. Lộc Anh"}, {"d": 5, "s": "C", "p": 4, "c": "10A1_ELE", "sub": "Oxford English (VN)", "t": "Nguyễn Đ. Lộc Anh"}, {"d": 5, "s": "C", "p": 3, "c": "10A1_PRE", "sub": "Oxford English (VN)", "t": "Huỳnh Thị Thu Hồng"}, {"d": 5, "s": "C", "p": 4, "c": "10A1_PRE", "sub": "Oxford English (VN)", "t": "Huỳnh Thị Thu Hồng"}, {"d": 2, "s": "S", "p": 1, "c": "10A1_TN", "sub": "HĐTN-HN", "t": "Trần T.Thanh Nhi"}, {"d": 2, "s": "S", "p": 2, "c": "10A1_TN", "sub": "Vật lí", "t": "Bùi Thanh Tâm"}, {"d": 2, "s": "S", "p": 3, "c": "10A1_TN", "sub": "Lịch Sử", "t": "Phan Trùng Ngạn"}, {"d": 2, "s": "S", "p": 4, "c": "10A1_TN", "sub": "Toán", "t": "Trần T.Thanh Nhi"}, {"d": 2, "s": "C", "p": 1, "c": "10A1_TN", "sub": "Sinh học", "t": "Lê Thị Thuỷ Trúc"}, {"d": 2, "s": "C", "p": 2, "c": "10A1_TN", "sub": "Sinh học", "t": "Lê Thị Thuỷ Trúc"}, {"d": 2, "s": "C", "p": 3, "c": "10A1_TN", "sub": "GDQP-AN", "t": "Phan Hữu Hà"}, {"d": 2, "s": "C", "p": 4, "c": "10A1_TN", "sub": "AI Project", "t": "Bùi Thanh Tâm"}, {"d": 3, "s": "S", "p": 1, "c": "10A1_TN", "sub": "Ngữ văn", "t": "Nguyễn Thị Cẩm Ly"}, {"d": 3, "s": "S", "p": 2, "c": "10A1_TN", "sub": "HĐTN (TC văn)", "t": "Nguyễn Thị Cẩm Ly"}, {"d": 3, "s": "S", "p": 3, "c": "10A1_TN", "sub": "Tiếng Anh", "t": "Nguyễn Đ. Lộc Anh"}, {"d": 3, "s": "S", "p": 4, "c": "10A1_TN", "sub": "Tiếng Anh", "t": "Nguyễn Đ. Lộc Anh"}, {"d": 3, "s": "C", "p": 1, "c": "10A1_TN", "sub": "Hóa học", "t": "Trần T.Trúc Quỳnh"}, {"d": 3, "s": "C", "p": 2, "c": "10A1_TN", "sub": "Hóa học", "t": "Trần T.Trúc Quỳnh"}, {"d": 4, "s": "S", "p": 1, "c": "10A1_TN", "sub": "Giáo dục thể chất", "t": "Nguyễn Văn Bình"}, {"d": 4, "s": "S", "p": 2, "c": "10A1_TN", "sub": "Giáo dục thể chất", "t": "Nguyễn Văn Bình"}, {"d": 4, "s": "S", "p": 3, "c": "10A1_TN", "sub": "Toán", "t": "Trần T.Thanh Nhi"}, {"d": 4, "s": "S", "p": 4, "c": "10A1_TN", "sub": "Toán", "t": "Trần T.Thanh Nhi"}, {"d": 4, "s": "C", "p": 1, "c": "10A1_TN", "sub": "Wellbeing", "t": "Võ Hồng Kính"}, {"d": 4, "s": "C", "p": 2, "c": "10A1_TN", "sub": "Ngữ văn", "t": "Nguyễn Thị Cẩm Ly"}, {"d": 4, "s": "C", "p": 3, "c": "10A1_TN", "sub": "Dự án PDP", "t": "Võ Hồng Kính"}, {"d": 4, "s": "C", "p": 4, "c": "10A1_TN", "sub": "Dự án PDP", "t": "Võ Hồng Kính"}, {"d": 5, "s": "S", "p": 1, "c": "10A1_TN", "sub": "HĐTN (TC TA)", "t": "Hoàng Quốc Việt"}, {"d": 5, "s": "S", "p": 2, "c": "10A1_TN", "sub": "Tin học", "t": "Nguyễn A. Thu Uyên"}, {"d": 5, "s": "S", "p": 3, "c": "10A1_TN", "sub": "Tin học", "t": "Nguyễn A. Thu Uyên"}, {"d": 5, "s": "S", "p": 4, "c": "10A1_TN", "sub": "Hóa học", "t": "Trần T.Trúc Quỳnh"}, {"d": 5, "s": "C", "p": 1, "c": "10A1_TN", "sub": "Vật lí", "t": "Bùi Thanh Tâm"}, {"d": 5, "s": "C", "p": 2, "c": "10A1_TN", "sub": "Vật lí", "t": "Bùi Thanh Tâm"}, {"d": 6, "s": "S", "p": 1, "c": "10A1_TN", "sub": "Toán", "t": "Trần T.Thanh Nhi"}, {"d": 6, "s": "S", "p": 2, "c": "10A1_TN", "sub": "Toán", "t": "Trần T.Thanh Nhi"}, {"d": 6, "s": "S", "p": 3, "c": "10A1_TN", "sub": "Ngữ văn", "t": "Nguyễn Thị Cẩm Ly"}, {"d": 6, "s": "S", "p": 4, "c": "10A1_TN", "sub": "Ngữ văn", "t": "Nguyễn Thị Cẩm Ly"}, {"d": 6, "s": "C", "p": 1, "c": "10A1_TN", "sub": "Tiếng Anh", "t": "Nguyễn Đ. Lộc Anh"}, {"d": 6, "s": "C", "p": 2, "c": "10A1_TN", "sub": "Robotics", "t": "Bùi Thanh Tâm"}, {"d": 6, "s": "C", "p": 3, "c": "10A1_TN", "sub": "Robotics", "t": "Bùi Thanh Tâm"}, {"d": 6, "s": "C", "p": 4, "c": "10A1_TN", "sub": "HĐTN-HN(H)", "t": "Lương Duy Gia Hân"}, {"d": 2, "s": "S", "p": 1, "c": "10A2_XH", "sub": "HĐTN-HN", "t": "Phạm T. Thanh Tâm"}, {"d": 2, "s": "S", "p": 2, "c": "10A2_XH", "sub": "Toán", "t": "Trần T.Thanh Nhi"}, {"d": 2, "s": "S", "p": 3, "c": "10A2_XH", "sub": "Toán", "t": "Trần T.Thanh Nhi"}, {"d": 2, "s": "S", "p": 4, "c": "10A2_XH", "sub": "Lịch Sử", "t": "Phan Trùng Ngạn"}, {"d": 2, "s": "C", "p": 1, "c": "10A2_XH", "sub": "Tiếng Anh", "t": "Huỳnh Thị Thu Hồng"}, {"d": 2, "s": "C", "p": 2, "c": "10A2_XH", "sub": "GDQP-AN", "t": "Phan Hữu Hà"}, {"d": 2, "s": "C", "p": 3, "c": "10A2_XH", "sub": "Địa Lí", "t": "Dương T. Thu Nhung"}, {"d": 2, "s": "C", "p": 4, "c": "10A2_XH", "sub": "Địa Lí", "t": "Dương T. Thu Nhung"}, {"d": 3, "s": "S", "p": 1, "c": "10A2_XH", "sub": "Tin học", "t": "Nguyễn A. Thu Uyên"}, {"d": 3, "s": "S", "p": 2, "c": "10A2_XH", "sub": "Tin học", "t": "Nguyễn A. Thu Uyên"}, {"d": 3, "s": "S", "p": 3, "c": "10A2_XH", "sub": "Ngữ văn", "t": "Nguyễn Thị Cẩm Ly"}, {"d": 3, "s": "S", "p": 4, "c": "10A2_XH", "sub": "Ngữ văn", "t": "Nguyễn Thị Cẩm Ly"}, {"d": 3, "s": "C", "p": 1, "c": "10A2_XH", "sub": "Giáo dục kinh tế và pháp luật", "t": "Lương Duy Gia Hân"}, {"d": 3, "s": "C", "p": 2, "c": "10A2_XH", "sub": "Giáo dục kinh tế và pháp luật", "t": "Lương Duy Gia Hân"}, {"d": 4, "s": "S", "p": 1, "c": "10A2_XH", "sub": "Dự án PDP", "t": "Lâm Thu Ngân"}, {"d": 4, "s": "S", "p": 2, "c": "10A2_XH", "sub": "AI Project", "t": "Bùi Thanh Tâm"}, {"d": 4, "s": "S", "p": 3, "c": "10A2_XH", "sub": "Giáo dục thể chất", "t": "Nguyễn Văn Bình"}, {"d": 4, "s": "S", "p": 4, "c": "10A2_XH", "sub": "Giáo dục thể chất", "t": "Nguyễn Văn Bình"}, {"d": 4, "s": "C", "p": 1, "c": "10A2_XH", "sub": "Vật lí", "t": "Bùi Thanh Tâm"}, {"d": 4, "s": "C", "p": 2, "c": "10A2_XH", "sub": "Vật lí", "t": "Bùi Thanh Tâm"}, {"d": 4, "s": "C", "p": 3, "c": "10A2_XH", "sub": "HĐTN (TC văn)", "t": "Nguyễn Thị Cẩm Ly"}, {"d": 4, "s": "C", "p": 4, "c": "10A2_XH", "sub": "Ngữ văn", "t": "Nguyễn Thị Cẩm Ly"}, {"d": 5, "s": "S", "p": 1, "c": "10A2_XH", "sub": "Địa Lí", "t": "Dương T. Thu Nhung"}, {"d": 5, "s": "S", "p": 2, "c": "10A2_XH", "sub": "HĐTN (TC TA)", "t": "Hoàng Quốc Việt"}, {"d": 5, "s": "S", "p": 3, "c": "10A2_XH", "sub": "Toán", "t": "Trần T.Thanh Nhi"}, {"d": 5, "s": "S", "p": 4, "c": "10A2_XH", "sub": "Toán", "t": "Trần T.Thanh Nhi"}, {"d": 5, "s": "C", "p": 1, "c": "10A2_XH", "sub": "Lịch Sử", "t": "Phan Trùng Ngạn"}, {"d": 5, "s": "C", "p": 2, "c": "10A2_XH", "sub": "Wellbeing", "t": "Nguyễn Viết Vũ"}, {"d": 6, "s": "S", "p": 1, "c": "10A2_XH", "sub": "Ngữ văn", "t": "Nguyễn Thị Cẩm Ly"}, {"d": 6, "s": "S", "p": 2, "c": "10A2_XH", "sub": "Ngữ văn", "t": "Nguyễn Thị Cẩm Ly"}, {"d": 6, "s": "S", "p": 3, "c": "10A2_XH", "sub": "Robotics", "t": "Bùi Thanh Tâm"}, {"d": 6, "s": "S", "p": 4, "c": "10A2_XH", "sub": "Robotics", "t": "Bùi Thanh Tâm"}, {"d": 6, "s": "C", "p": 1, "c": "10A2_XH", "sub": "Tiếng Anh", "t": "Huỳnh Thị Thu Hồng"}, {"d": 6, "s": "C", "p": 2, "c": "10A2_XH", "sub": "Tiếng Anh", "t": "Huỳnh Thị Thu Hồng"}, {"d": 6, "s": "C", "p": 3, "c": "10A2_XH", "sub": "Dự án PDP", "t": "Lâm Thu Ngân"}, {"d": 6, "s": "C", "p": 4, "c": "10A2_XH", "sub": "HĐTN-HN", "t": "Phạm T. Thanh Tâm"}, {"d": 2, "s": "S", "p": 1, "c": "11A1", "sub": "HĐTN-HN", "t": "Nguyễn Thị Trâm"}, {"d": 2, "s": "C", "p": 1, "c": "11A1", "sub": "Tiếng Anh", "t": "Nguyễn Thị Trâm"}, {"d": 2, "s": "C", "p": 2, "c": "11A1", "sub": "Vật lí", "t": "Bùi Thanh Tâm"}, {"d": 2, "s": "C", "p": 3, "c": "11A1", "sub": "Vật lí", "t": "Bùi Thanh Tâm"}, {"d": 2, "s": "C", "p": 4, "c": "11A1", "sub": "GDQP-AN", "t": "Phan Hữu Hà"}, {"d": 3, "s": "S", "p": 1, "c": "11A1", "sub": "Ngữ văn", "t": "Tưởng Tài Diệu Thư"}, {"d": 3, "s": "S", "p": 2, "c": "11A1", "sub": "Ngữ văn", "t": "Tưởng Tài Diệu Thư"}, {"d": 3, "s": "S", "p": 3, "c": "11A1", "sub": "Tin học", "t": "Nguyễn A. Thu Uyên"}, {"d": 3, "s": "S", "p": 4, "c": "11A1", "sub": "Tin học", "t": "Nguyễn A. Thu Uyên"}, {"d": 3, "s": "C", "p": 1, "c": "11A1", "sub": "Tiếng Anh", "t": "Nguyễn Thị Trâm"}, {"d": 3, "s": "C", "p": 2, "c": "11A1", "sub": "Tiếng Anh", "t": "Nguyễn Thị Trâm"}, {"d": 3, "s": "C", "p": 3, "c": "11A1", "sub": "Dự án PDP", "t": "Nguyễn Viết Vũ"}, {"d": 3, "s": "C", "p": 4, "c": "11A1", "sub": "Dự án PDP", "t": "Nguyễn Viết Vũ"}, {"d": 4, "s": "S", "p": 1, "c": "11A1", "sub": "Ngữ văn", "t": "Tưởng Tài Diệu Thư"}, {"d": 4, "s": "S", "p": 2, "c": "11A1", "sub": "Ngữ văn", "t": "Tưởng Tài Diệu Thư"}, {"d": 4, "s": "S", "p": 3, "c": "11A1", "sub": "Oxford English (NN)", "t": "Grechelle Balaba Sol"}, {"d": 4, "s": "S", "p": 4, "c": "11A1", "sub": "Oxford English (NN)", "t": "Grechelle Balaba Sol"}, {"d": 5, "s": "S", "p": 1, "c": "11A1", "sub": "Toán", "t": "Trần T.Thanh Nhi"}, {"d": 5, "s": "S", "p": 2, "c": "11A1", "sub": "Toán", "t": "Trần T.Thanh Nhi"}, {"d": 5, "s": "S", "p": 3, "c": "11A1", "sub": "HĐTN (TC TA)", "t": "Hoàng Quốc Việt"}, {"d": 5, "s": "S", "p": 4, "c": "11A1", "sub": "AI Project", "t": "Bùi Thanh Tâm"}, {"d": 5, "s": "C", "p": 1, "c": "11A1", "sub": "Dự án PDP", "t": "Nguyễn Viết Vũ"}, {"d": 5, "s": "C", "p": 2, "c": "11A1", "sub": "Lịch Sử", "t": "Phan Trùng Ngạn"}, {"d": 5, "s": "C", "p": 3, "c": "11A1", "sub": "Robotics", "t": "Bùi Thanh Tâm"}, {"d": 5, "s": "C", "p": 4, "c": "11A1", "sub": "Robotics", "t": "Bùi Thanh Tâm"}, {"d": 6, "s": "S", "p": 1, "c": "11A1", "sub": "Giáo dục thể chất", "t": "Hà Nam Ninh"}, {"d": 6, "s": "S", "p": 2, "c": "11A1", "sub": "Giáo dục thể chất", "t": "Hà Nam Ninh"}, {"d": 6, "s": "S", "p": 3, "c": "11A1", "sub": "Oxford English (VN)", "t": "Nguyễn Thị Trâm"}, {"d": 6, "s": "S", "p": 4, "c": "11A1", "sub": "Oxford English (VN)", "t": "Nguyễn Thị Trâm"}, {"d": 6, "s": "C", "p": 1, "c": "11A1", "sub": "Toán", "t": "Trần T.Thanh Nhi"}, {"d": 6, "s": "C", "p": 2, "c": "11A1", "sub": "Toán", "t": "Trần T.Thanh Nhi"}, {"d": 6, "s": "C", "p": 3, "c": "11A1", "sub": "HĐTN (TC văn)", "t": "Tưởng Tài Diệu Thư"}, {"d": 6, "s": "C", "p": 4, "c": "11A1", "sub": "HĐTN-HN", "t": "Nguyễn Thị Trâm"}, {"d": 2, "s": "S", "p": 2, "c": "11A1_TN", "sub": "Hóa học", "t": "Trần T.Trúc Quỳnh"}, {"d": 2, "s": "S", "p": 3, "c": "11A1_TN", "sub": "Hóa học", "t": "Trần T.Trúc Quỳnh"}, {"d": 2, "s": "S", "p": 4, "c": "11A1_TN", "sub": "Vật lí", "t": "Bùi Thanh Tâm"}, {"d": 4, "s": "C", "p": 1, "c": "11A1_TN", "sub": "Hóa học", "t": "Trần T.Trúc Quỳnh"}, {"d": 4, "s": "C", "p": 2, "c": "11A1_TN", "sub": "Sinh học", "t": "Lê Thị Thuỷ Trúc"}, {"d": 4, "s": "C", "p": 3, "c": "11A1_TN", "sub": "Sinh học", "t": "Lê Thị Thuỷ Trúc"}, {"d": 4, "s": "C", "p": 4, "c": "11A1_TN", "sub": "Toán", "t": "Trần T.Thanh Nhi"}, {"d": 2, "s": "S", "p": 2, "c": "11A1_XH", "sub": "Lịch Sử", "t": "Phan Trùng Ngạn"}, {"d": 2, "s": "S", "p": 3, "c": "11A1_XH", "sub": "Ngữ văn", "t": "Tưởng Tài Diệu Thư"}, {"d": 2, "s": "S", "p": 4, "c": "11A1_XH", "sub": "Địa Lí", "t": "Dương T. Thu Nhung"}, {"d": 4, "s": "C", "p": 1, "c": "11A1_XH", "sub": "Địa Lí", "t": "Dương T. Thu Nhung"}, {"d": 4, "s": "C", "p": 2, "c": "11A1_XH", "sub": "Địa Lí", "t": "Dương T. Thu Nhung"}, {"d": 4, "s": "C", "p": 3, "c": "11A1_XH", "sub": "Giáo dục kinh tế và pháp luật", "t": "Lương Duy Gia Hân"}, {"d": 4, "s": "C", "p": 4, "c": "11A1_XH", "sub": "Giáo dục kinh tế và pháp luật", "t": "Lương Duy Gia Hân"}]};
 
-    const selectEl = document.getElementById("classSelect");
-    const pillsEl = document.getElementById("classPills");
-    const bodyEl = document.getElementById("timetableBody");
-    const labelEl = document.getElementById("currentClassLabel");
+    const SLOTS = [
+      { s: 'S', p: 0, label: '7:45 - 8:00', homeroom: true },
+      { s: 'S', p: 1, label: '8:00 - 8:35' },
+      { s: 'S', p: 2, label: '8:40 - 9:15' },
+      { s: 'S', p: 3, label: '9:30 - 10:05' },
+      { s: 'S', p: 4, label: '10:10 - 10:45' },
+      { s: 'C', p: 1, label: '13:15 - 13:50' },
+      { s: 'C', p: 2, label: '13:55 - 14:30' },
+      { s: 'C', p: 3, label: '14:45 - 15:20' },
+      { s: 'C', p: 4, label: '15:25 - 16:00' }
+    ];
 
-    // Populate dropdown and pills
-    classList.forEach(cls => {
-      const opt = document.createElement("option");
-      opt.value = cls;
-      opt.textContent = "Lớp " + cls;
-      selectEl.appendChild(opt);
+    const DAYS = [2, 3, 4, 5, 6];
 
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "pill";
-      btn.textContent = cls;
-      btn.dataset.cls = cls;
-      btn.addEventListener("click", () => renderClass(cls));
-      pillsEl.appendChild(btn);
-    });
+    const viewModeEl = document.getElementById('viewMode');
+    const entitySelectEl = document.getElementById('entitySelect');
+    const showTeacherEl = document.getElementById('showTeacher');
+    const toggleTeacherWrap = document.getElementById('toggleTeacherWrap');
+    const entityTitleEl = document.getElementById('entityTitle');
+    const entityBadgeEl = document.getElementById('entityBadge');
+    const tkbBodyEl = document.getElementById('tkbBody');
 
-    selectEl.addEventListener("change", (e) => renderClass(e.target.value));
-
-    function formatCell(text) {
-      if (!text || text.trim() === "") return '<span class="empty">—</span>';
-      const idx = text.lastIndexOf("-");
-      if (idx > 0 && idx < text.length - 1) {
-        const subj = text.substring(0, idx).trim();
-        const teacher = text.substring(idx + 1).trim();
-        return `<span class="subject">${subj}</span><span class="teacher">${teacher}</span>`;
-      }
-      return `<span class="subject">${text}</span>`;
+    function populateEntities() {
+      const mode = viewModeEl.value;
+      entitySelectEl.innerHTML = '';
+      const list = mode === 'class' ? DATA.classes : DATA.teachers;
+      list.forEach(item => {
+        const opt = document.createElement('option');
+        opt.value = item;
+        opt.textContent = mode === 'class' ? `Lớp ${item}` : item;
+        entitySelectEl.appendChild(opt);
+      });
+      toggleTeacherWrap.style.display = mode === 'class' ? 'inline-flex' : 'none';
+      entityBadgeEl.classList.toggle('teacher-mode', mode === 'teacher');
+      renderTable();
     }
 
-    function renderClass(cls) {
-      selectEl.value = cls;
-      labelEl.textContent = "Thời khóa biểu lớp " + cls;
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
 
-      document.querySelectorAll(".pill").forEach(p => {
-        p.classList.toggle("active", p.dataset.cls === cls);
-      });
+    function renderTable() {
+      const mode = viewModeEl.value;
+      const selected = entitySelectEl.value;
+      const showTeacher = showTeacherEl.checked;
 
-      const clsData = tkbData[cls] || {};
-      let html = "";
+      entityTitleEl.textContent = mode === 'class' ? `LỚP ${selected}` : `GV: ${selected}`;
 
-      // Buổi Sáng
-      periods.forEach((p, i) => {
-        html += `<tr class="morning">`;
-        if (i === 0) {
-          html += `<td class="col-buoi" rowspan="5">Sáng</td>`;
+      const filtered = DATA.records.filter(r =>
+        mode === 'class' ? r.c === selected : r.t === selected
+      );
+
+      let html = '';
+      SLOTS.forEach(slot => {
+        if (slot.homeroom) {
+          html += `
+            <tr>
+              <td class="time-cell">${slot.label}</td>
+              <td colspan="5" class="homeroom-row">Sinh hoạt đầu giờ</td>
+            </tr>`;
+          return;
         }
-        html += `<td class="col-tiet">Tiết ${p}</td>`;
-        days.forEach(d => {
-          const val = (clsData[d] && clsData[d]["S"] && clsData[d]["S"][p]) || "";
-          html += `<td>${formatCell(val)}</td>`;
+
+        const isAfternoon = slot.s === 'C' ? 'afternoon' : '';
+        html += `<tr><td class="time-cell ${isAfternoon}">${slot.label}</td>`;
+
+        DAYS.forEach(day => {
+          const matches = filtered.filter(r => r.d === day && r.s === slot.s && r.p === slot.p);
+          if (matches.length === 0) {
+            html += `<td class="empty-cell">—</td>`;
+          } else {
+            const inner = matches.map(m => {
+              const subHtml = `<div class="subject-name">${escapeHtml(m.sub)}</div>`;
+              if (mode === 'class') {
+                return showTeacher
+                  ? `${subHtml}<span class="sub-info">${escapeHtml(m.t)}</span>`
+                  : subHtml;
+              } else {
+                return `${subHtml}<span class="sub-info class-tag">Lớp ${escapeHtml(m.c)}</span>`;
+              }
+            }).join('<hr style="border:none;border-top:1px dashed #CBD5E1;margin:2px 0;">');
+            html += `<td>${inner}</td>`;
+          }
         });
+
         html += `</tr>`;
       });
 
-      // Divider
-      html += `<tr class="divider-row"><td colspan="8"></td></tr>`;
-
-      // Buổi Chiều
-      periods.forEach((p, i) => {
-        html += `<tr class="afternoon">`;
-        if (i === 0) {
-          html += `<td class="col-buoi" rowspan="5">Chiều</td>`;
-        }
-        html += `<td class="col-tiet">Tiết ${p}</td>`;
-        days.forEach(d => {
-          const val = (clsData[d] && clsData[d]["C"] && clsData[d]["C"][p]) || "";
-          html += `<td>${formatCell(val)}</td>`;
-        });
-        html += `</tr>`;
-      });
-
-      bodyEl.innerHTML = html;
+      tkbBodyEl.innerHTML = html;
     }
 
-    // Default to first class
-    renderClass(classList[0]);
+    viewModeEl.addEventListener('change', populateEntities);
+    entitySelectEl.addEventListener('change', renderTable);
+    showTeacherEl.addEventListener('change', renderTable);
+
+    populateEntities();
   </script>
 </body>
 </html>
